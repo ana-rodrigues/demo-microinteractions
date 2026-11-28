@@ -1,9 +1,10 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { DialRoot, useDialKit } from "dialkit";
 import "dialkit/styles.css";
+import { SimulationMenu } from "./SimulationMenu";
 
 /**
- * Painel de controlo da micro-interação (DialKit). Só aparece com ⌘ + . (ou Ctrl + .).
+ * Painel de controlo da micro-interação (DialKit). Só aparece com ⌘ + . (ou Ctrl + .). A tecla Option abre o menu de simulação (falha da API, movimento reduzido).
  *
  * Só os parâmetros principais. Os valores por omissão são exatamente os que o CSS e o
  * componente já usam; enquanto um controlo estiver no valor por omissão não escreve nada
@@ -104,17 +105,8 @@ function setVar(name: string, value: number, fallback: number, unit = "") {
 export function TuningProvider({ children }: { children: ReactNode }) {
   const v = useDialKit("Baía de ações", {
     simulação: {
-      resposta: {
-        type: "select",
-        options: [
-          { value: "normal", label: "Normal" },
-          { value: "falhada", label: "Falhada" },
-        ],
-        default: "normal",
-      },
       // Um valor alto simula uma resposta demorada
       "duração da resposta": [1800, 0, 20000, 100],
-      "movimento reduzido": false,
     },
     animação: {
       // Multiplica a velocidade de todas as transições (2 = o dobro da velocidade)
@@ -163,14 +155,35 @@ export function TuningProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // ---- Movimento reduzido forçado (soma-se à preferência do sistema) ----
+  // ---- Menu de simulação (Option): falha da API + movimento reduzido ----
+  const [failApi, setFailApi] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  // Option sozinha (sem outra tecla pelo meio) abre / fecha o menu
   useEffect(() => {
-    document.documentElement.toggleAttribute(
-      "data-force-reduced-motion",
-      v.simulação["movimento reduzido"],
-    );
+    let clean = false;
+    const down = (e: KeyboardEvent) => {
+      if (e.key === "Alt") clean = !e.repeat && !e.metaKey && !e.ctrlKey && !e.shiftKey;
+      else clean = false;
+    };
+    const up = (e: KeyboardEvent) => {
+      if (e.key === "Alt" && clean) setMenuOpen((o) => !o);
+      clean = false;
+    };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    return () => {
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+    };
+  }, []);
+
+  // Movimento reduzido forçado (soma-se à preferência do sistema)
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-force-reduced-motion", reducedMotion);
     return () => document.documentElement.removeAttribute("data-force-reduced-motion");
-  }, [v.simulação["movimento reduzido"]]);
+  }, [reducedMotion]);
 
   // ---- Variáveis CSS ----
   useEffect(() => {
@@ -211,7 +224,7 @@ export function TuningProvider({ children }: { children: ReactNode }) {
   const tuning = useMemo<Tuning>(
     () => ({
       ...DEFAULT_TUNING,
-      responseMode: v.simulação.resposta as ResponseMode,
+      responseMode: failApi ? "falhada" : "normal",
       latencyMs: v.simulação["duração da resposta"],
       exitMs: v.superfície["duração da saída"] / speed,
       contentOutMs: v["troca de estado"]["conteúdo: duração da saída"] / speed,
@@ -220,7 +233,7 @@ export function TuningProvider({ children }: { children: ReactNode }) {
       rowExitMs: BASE.rowMs / speed,
     }),
     [
-      v.simulação.resposta,
+      failApi,
       v.simulação["duração da resposta"],
       v.superfície,
       v["troca de estado"],
@@ -233,6 +246,15 @@ export function TuningProvider({ children }: { children: ReactNode }) {
     <TuningContext.Provider value={tuning}>
       {children}
       {visible && <DialRoot position="top-right" />}
+      {menuOpen && (
+        <SimulationMenu
+          failApi={failApi}
+          reducedMotion={reducedMotion}
+          onFailApi={setFailApi}
+          onReducedMotion={setReducedMotion}
+          onClose={() => setMenuOpen(false)}
+        />
+      )}
     </TuningContext.Provider>
   );
 }

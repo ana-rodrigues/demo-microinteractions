@@ -111,3 +111,344 @@
     }
   }
 }
+
+/* Baía de ações em massa. Linguagem de movimento inspirada na Apple.
+
+   Princípios (todos os valores vêm dos tokens abaixo):
+   - TAMANHO: a altura/largura muda depressa e sem mola (quase invisível). Quem transmite a
+     mudança é a ESCALA da superfície (mola elástica ao crescer, suave ao encolher) e a
+     OPACIDADE/escala do conteúdo, que esconde o redimensionamento.
+   - ENTRADA = mola elástica (ζ=0.65, ~7% de overshoot).
+   - OPACIDADE e SAÍDAS = ease-out forte, curtas. A saída é o inverso da entrada, mais rápida.
+   - CONTEÚDO = crossfade opacidade + escala; o antigo sai, o novo entra logo a seguir.
+   - Movimento reduzido: só opacidade, tamanho instantâneo. */
+@layer components {
+  .action-bay {
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --bay-elastic: var(--dial-elastic, linear(0, 0.087 3.6%, 0.28 7.1%, 0.5 10.7%, 0.7 14.3%, 0.857 17.9%, 0.965 21.4%, 1.03 25%, 1.061 28.6%, 1.068 32.1%, 1.061 35.7%, 1.048 39.3%, 1.033 42.9%, 1.019 46.4%, 1.009 50%, 1.002 53.6%, 0.998 57.1%, 0.996 60.7%, 0.995 64.3%, 0.996 67.9%, 0.997 71.4%, 0.998 75%, 0.999 78.6%, 0.999 82.1%, 1 85.7%, 1 89.3%, 1 92.9%, 1 96.4%, 1));
+    --bay-smooth: linear(0, 0.08 3.6%, 0.238 7.1%, 0.406 10.7%, 0.554 14.3%, 0.674 17.9%, 0.766 21.4%, 0.835 25%, 0.885 28.6%, 0.921 32.1%, 0.946 35.7%, 0.963 39.3%, 0.975 42.9%, 0.983 46.4%, 0.989 50%, 0.992 53.6%, 0.995 57.1%, 0.997 60.7%, 0.998 64.3%, 0.999 67.9%, 0.999 71.4%, 0.999 75%, 1 78.6%, 1 82.1%, 1 85.7%, 1 89.3%, 1 92.9%, 1 96.4%, 1);
+
+    /* Durações */
+    --bay-dur-move: var(--dial-dur-move, 700ms); /* mola elástica */
+    --bay-dur-settle: var(--dial-dur-settle, 520ms); /* mola sem overshoot */
+    --bay-dur-fade: var(--dial-dur-fade, 220ms); /* opacidade da superfície a entrar */
+    --bay-dur-exit: var(--dial-dur-exit, 240ms); /* saída (o componente usa o mesmo valor via useTuning) */
+
+    /* Altura/largura: mudança curta e sem mola. O movimento expressivo vem da escala e da
+       opacidade (ver data-pop e o crossfade do conteúdo), por isso o redimensionamento quase
+       não se vê. */
+    --bay-dur-resize: var(--dial-dur-resize, 170ms);
+    /* Pequeno atraso do tamanho entre estados: o conteúdo antigo começa a sair primeiro.
+       A saída da baía (data-state="closed") não o usa. */
+    --bay-surface-delay: var(--dial-surface-delay, 80ms);
+    --bay-h-ease: var(--ease-out);
+    --bay-h-dur: var(--bay-dur-resize);
+    --bay-w-ease: var(--ease-out);
+    --bay-w-dur: var(--bay-dur-resize);
+
+    /* Clique: a propriedade `scale` é independente de `transform`, por isso não colide com
+       a entrada, a saída nem a escala de tamanho. Carregar é rápido e a superfície fica
+       carregada; ao largar, `scale` volta a 1 com a curva da transição de tamanho seguinte
+       (ver data-pop-dir). Sem mudança de estado, volta suavemente e sem rebote. */
+    --bay-s-ease: var(--bay-smooth);
+    --bay-s-dur: var(--bay-dur-settle);
+
+    transform-origin: 50% 100%;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity var(--bay-dur-fade) var(--ease-out),
+      transform var(--bay-dur-move) var(--bay-elastic),
+      height var(--bay-h-dur) var(--bay-h-ease) var(--bay-surface-delay),
+      width var(--bay-w-dur) var(--bay-w-ease) var(--bay-surface-delay),
+      scale var(--bay-s-dur) var(--bay-s-ease);
+  }
+  /* Largar com mudança de estado: o resto da transição segue a curva do tamanho */
+  .action-bay[data-pop-dir="grow"] {
+    --bay-s-ease: var(--bay-elastic);
+    --bay-s-dur: var(--bay-dur-move);
+  }
+  .action-bay[data-pressed="true"] {
+    --bay-s-ease: var(--ease-out);
+    --bay-s-dur: var(--dial-press-ms, 120ms);
+    scale: var(--dial-press-scale, 0.985);
+  }
+  .action-bay[data-state="open"] {
+    @starting-style {
+      opacity: 0;
+      transform: translateY(var(--dial-enter-y, 14px)) scale(var(--dial-enter-scale, 0.94));
+    }
+  }
+  /* Saída: inverso da entrada (mesma translação e escala), mais rápida e sem mola.
+     Vem depois e redefine as variáveis, por isso ganha sempre. */
+  .action-bay[data-state="closed"] {
+    --bay-h-ease: var(--ease-out);
+    --bay-h-dur: var(--bay-dur-exit);
+    --bay-w-ease: var(--ease-out);
+    --bay-w-dur: var(--bay-dur-exit);
+    opacity: 0;
+    transform: translateY(var(--dial-enter-y, 14px)) scale(var(--dial-enter-scale, 0.94));
+    pointer-events: none;
+    transition:
+      opacity var(--bay-dur-exit) var(--ease-out),
+      transform var(--bay-dur-exit) var(--ease-out),
+      height var(--bay-h-dur) var(--bay-h-ease),
+      width var(--bay-w-dur) var(--bay-w-ease);
+  }
+
+  /* Escala da superfície ao mudar de tamanho, a partir da base (que fica parada).
+     Crescer: parte um pouco menor e expande com a mola elástica. Encolher: parte um pouco maior
+     e assenta sem overshoot. Dois nomes (a/b) para reiniciar a animação em mudanças seguidas. */
+  .action-bay[data-pop="a"] {
+    animation: bay-pop-a var(--bay-dur-move) var(--bay-elastic) backwards;
+  }
+  .action-bay[data-pop="b"] {
+    animation: bay-pop-b var(--bay-dur-move) var(--bay-elastic) backwards;
+  }
+  .action-bay[data-pop][data-pop-dir="shrink"] {
+    --pop-from: var(--dial-pop-shrink, 1.03);
+    animation-duration: var(--bay-dur-settle);
+    animation-timing-function: var(--bay-smooth);
+  }
+  .action-bay[data-pop][data-pop-dir="grow"] {
+    --pop-from: var(--dial-pop-grow, 0.94);
+  }
+  /* Se a mudança veio de um clique, a superfície já está carregada (0.985): compensar para o
+     arranque total ficar igual. A encolher, o `scale` de largar faz sozinho esse arranque. */
+  .action-bay[data-pop][data-pop-dir="grow"][data-pop-press="true"] {
+    --pop-from: calc(var(--dial-pop-grow, 0.94) / var(--dial-press-scale, 0.985));
+  }
+  .action-bay[data-pop][data-pop-dir="shrink"][data-pop-press="true"] {
+    --pop-from: 1;
+  }
+  @keyframes bay-pop-a {
+    from {
+      transform: translateY(0) scale(var(--pop-from, 0.97));
+    }
+  }
+  @keyframes bay-pop-b {
+    from {
+      transform: translateY(0) scale(var(--pop-from, 0.97));
+    }
+  }
+
+  /* Conteúdo: ancorado ao fundo da superfície (que cresce para cima), logo não se move com ela.
+     Crossfade com opacidade + escala (0.94 ↔ 1). O que sai desaparece em 190ms; o que
+     entra espera 140ms para os dois textos não se sobreporem (exceto na primeira entrada). */
+  .action-bay-content {
+    animation: bay-fade-in var(--dial-content-in, 200ms) var(--ease-out)
+      var(--dial-content-delay, 140ms) both;
+  }
+  .action-bay-content[data-fresh="true"] {
+    animation-delay: 0s;
+  }
+  .action-bay-content-out {
+    position: absolute;
+    bottom: 0;
+    pointer-events: none;
+    animation: bay-fade-out var(--dial-content-out, 190ms) var(--ease-out) both;
+  }
+  @keyframes bay-fade-in {
+    from {
+      opacity: 0;
+      transform: scale(var(--dial-content-scale, 0.94));
+    }
+  }
+  @keyframes bay-fade-out {
+    to {
+      opacity: 0;
+      transform: scale(var(--dial-content-scale, 0.94));
+    }
+  }
+
+  .bay-spinner {
+    animation: bay-spin var(--dial-spin-ms, 800ms) linear infinite;
+  }
+  @keyframes bay-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Spinner do botão "Remover N produtos": ao começar o loading abre espaço no botão
+     (largura + margem a anular o gap) e entra com opacidade + escala. */
+  .bay-btn-spinner {
+    display: inline-flex;
+    flex-shrink: 0;
+    width: 0;
+    margin-left: -0.375rem; /* anula o gap do botão enquanto está fechado */
+    opacity: 0;
+    scale: 0.4;
+    overflow: hidden;
+    transition:
+      width var(--bay-dur-settle) var(--bay-smooth),
+      margin-left var(--bay-dur-settle) var(--bay-smooth),
+      opacity 200ms var(--ease-out),
+      scale var(--bay-dur-settle) var(--bay-smooth);
+  }
+  [data-loading="true"] > .bay-btn-spinner {
+    width: 0.875rem;
+    margin-left: 0;
+    opacity: 1;
+    scale: 1;
+  }
+
+  /* Contagem decrescente do botão "Fechar": linear, de cheio a vazio */
+  .bay-progress {
+    animation-name: bay-progress;
+    animation-timing-function: linear;
+    animation-fill-mode: forwards;
+  }
+  /* Pausa só para quem navega por teclado (foco visível num botão da baía). Hover e
+     :focus-within não servem: o cursor e o foco já estão na baía quando o sucesso aparece. */
+  .action-bay:has(button:focus-visible) .bay-progress {
+    animation-play-state: paused;
+  }
+  @keyframes bay-progress {
+    from {
+      transform: scaleX(1);
+    }
+    to {
+      transform: scaleX(0);
+    }
+  }
+
+  /* Movimento reduzido: só opacidade. Sem escala, translação nem elasticidade; o tamanho muda
+     de imediato. A contagem do botão mantém-se: é informação sobre o tempo restante.
+     Dois caminhos com as mesmas regras: a preferência do sistema e o atributo
+     data-force-reduced-motion (usado pelo painel de controlo para simular). */
+  @keyframes bay-fade-in-rm {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes bay-fade-out-rm {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes bay-pulse {
+    50% {
+      opacity: 0.35;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .action-bay,
+    .action-bay[data-state="closed"] {
+      transform: none;
+      transition:
+        opacity 150ms ease,
+        height 0s,
+        width 0s;
+    }
+    .action-bay[data-pop] {
+      animation: none;
+    }
+    .action-bay[data-pressed="true"] {
+      scale: none;
+    }
+    .action-bay[data-state="open"] {
+      @starting-style {
+        opacity: 0;
+        transform: none;
+      }
+    }
+    .action-bay-content,
+    .action-bay-content[data-fresh="true"] {
+      animation: bay-fade-in-rm 150ms ease both;
+    }
+    .action-bay-content-out {
+      animation: bay-fade-out-rm 100ms ease both;
+    }
+    .bay-btn-spinner {
+      transition: opacity 150ms ease;
+      scale: none;
+    }
+    .bay-spinner {
+      animation: bay-pulse 1.2s ease-in-out infinite;
+    }
+  }
+  :root[data-force-reduced-motion] .action-bay,
+  :root[data-force-reduced-motion] .action-bay[data-state="closed"] {
+    transform: none;
+    transition:
+    opacity 150ms ease,
+    height 0s,
+    width 0s;
+  }
+  :root[data-force-reduced-motion] .action-bay[data-pop] {
+    animation: none;
+  }
+  :root[data-force-reduced-motion] .action-bay[data-pressed="true"] {
+    scale: none;
+  }
+  :root[data-force-reduced-motion] .action-bay[data-state="open"] {
+    @starting-style {
+    opacity: 0;
+    transform: none;
+    }
+  }
+  :root[data-force-reduced-motion] .action-bay-content,
+  :root[data-force-reduced-motion] .action-bay-content[data-fresh="true"] {
+    animation: bay-fade-in-rm 150ms ease both;
+  }
+  :root[data-force-reduced-motion] .action-bay-content-out {
+    animation: bay-fade-out-rm 100ms ease both;
+  }
+  :root[data-force-reduced-motion] .bay-btn-spinner {
+    transition: opacity 150ms ease;
+    scale: none;
+  }
+  :root[data-force-reduced-motion] .bay-spinner {
+    animation: bay-pulse 1.2s ease-in-out infinite;
+  }
+}
+/* Remoção de linhas da tabela: a linha removida reduz de escala, desvanece e colapsa a altura,
+   por isso as linhas que ficam sobem linearmente para ocupar o espaço. Saídas desfasadas
+   (--row-delay). A altura anima via grid-template-rows (0fr ↔ 1fr): não há equivalente em
+   transform para fazer subir as linhas de baixo. */
+@layer components {
+  .row-shell {
+    /* Separador: borda inferior de 1px em TODAS as linhas (a última com a cor transparente).
+       Com divide-y a última linha não tinha borda, por isso, ao remover linhas do fim, a nova
+       última perdia 1px de repente e a lista dava um salto. Assim a altura nunca depende de
+       a linha ser a última. */
+    border-bottom: 1px solid color-mix(in oklab, var(--color-stone-200) 55%, transparent);
+    display: grid;
+    grid-template-rows: 1fr;
+    transform-origin: 50% 50%;
+    transition:
+      grid-template-rows var(--dial-row-ms, 280ms) cubic-bezier(0.23, 1, 0.32, 1) var(--row-delay, 0ms),
+      opacity var(--dial-row-fade-ms, 200ms) cubic-bezier(0.23, 1, 0.32, 1) var(--row-delay, 0ms),
+      scale var(--dial-row-scale-ms, 220ms) cubic-bezier(0.23, 1, 0.32, 1) var(--row-delay, 0ms),
+      border-bottom-width var(--dial-row-ms, 280ms) cubic-bezier(0.23, 1, 0.32, 1) var(--row-delay, 0ms);
+  }
+  .row-shell:last-child {
+    border-bottom-color: transparent;
+  }
+  .row-shell-inner {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .row-shell[data-exiting="true"] {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    scale: var(--dial-row-scale, 0.94);
+    border-bottom-width: 0;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row-shell,
+    .row-shell[data-exiting="true"] {
+      scale: none;
+      grid-template-rows: 1fr;
+      transition: opacity 150ms ease var(--row-delay, 0ms);
+    }
+  }
+  :root[data-force-reduced-motion] .row-shell,
+  :root[data-force-reduced-motion] .row-shell[data-exiting="true"] {
+    scale: none;
+    grid-template-rows: 1fr;
+    transition: opacity 150ms ease var(--row-delay, 0ms);
+  }
+}

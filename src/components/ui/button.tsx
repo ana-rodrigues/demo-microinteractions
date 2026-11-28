@@ -12,6 +12,8 @@ const buttonVariants = cva(
           "bg-white text-stone-800 shadow-control hover:bg-stone-50 hover:text-stone-950 active:bg-stone-100/80",
         secondary:
           "bg-stone-900/[0.055] text-stone-800 hover:bg-stone-900/[0.085] active:bg-stone-900/[0.12]",
+        destructive:
+          "bg-red-600/[0.1] text-red-800 hover:bg-red-600/[0.16] active:bg-red-600/[0.22] focus-visible:ring-red-600/25",
         ghost:
           "text-stone-600 hover:bg-stone-900/[0.055] hover:text-stone-900 active:bg-stone-900/[0.085]",
       },

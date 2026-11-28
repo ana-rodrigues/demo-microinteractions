@@ -15,6 +15,7 @@ import { GroupByField, GroupTone, groupCatalogProducts } from "@/data/catalog-vi
 import { Checkbox } from "@/components/ui/checkbox";
 import { ImagePlaceholder, StatusPill } from "./SharedPrimitives";
 import { cn } from "@/lib/utils";
+import { useTuning } from "@/dev/tuning";
 
 interface PatternProps {
   products: ProductEntry[];
@@ -25,6 +26,8 @@ interface PatternProps {
   onSelectRange: (fromId: string, toId: string, orderedIds: string[]) => void;
   onBodyScroll?: UIEventHandler<HTMLDivElement>;
   onBodyWheel?: WheelEventHandler<HTMLDivElement>;
+  /** Produtos a sair: as linhas desvanecem e colapsam antes de serem removidas. */
+  exitingIds?: Set<string>;
 }
 
 const TABLE_GRID_CLASS =
@@ -73,9 +76,33 @@ export function PatternExceptionBoard({
   onSelectRange,
   onBodyScroll,
   onBodyWheel,
+  exitingIds,
 }: PatternProps) {
   const [collapsedIds, setCollapsedIds] = useState<Set<string>>(() => new Set());
   const [lastClickedId, setLastClickedId] = useState<string | null>(null);
+
+  // Ordem das linhas a sair (para o desfasamento); só conta as que estão em saída
+  const exitOrder = useMemo(() => {
+    const order = new Map<string, number>();
+    if (!exitingIds || exitingIds.size === 0) return order;
+    let i = 0;
+    for (const p of products) if (exitingIds.has(p.id)) order.set(p.id, i++);
+    return order;
+  }, [products, exitingIds]);
+
+  // Atraso de cada linha a sair: distribuído de forma contínua por uma janela fixa (no máximo
+  // rowWindowMs), em vez de limitar por índice. Com limite por
+  // índice, todas as linhas depois da 9.ª colapsavam ao mesmo tempo, o que se via como um salto
+  // no fim da animação.
+  const { rowStaggerMs, rowWindowMs } = useTuning();
+  const exitDelay = (id: string): number | undefined => {
+    const order = exitOrder.get(id);
+    if (order === undefined) return undefined;
+    const n = exitOrder.size;
+    if (n < 2) return 0;
+    const window = Math.min((n - 1) * rowStaggerMs, rowWindowMs);
+    return (order / (n - 1)) * window;
+  };
 
   const groups = useMemo(() => groupCatalogProducts(products, groupBy), [products, groupBy]);
   const isUngrouped = groupBy === "none";
@@ -149,14 +176,15 @@ export function PatternExceptionBoard({
       >
         {/* Corpo: lista contínua (sem agrupamento) ou pistas com cabeçalhos flutuantes */}
         {isUngrouped ? (
-          <div className="divide-y divide-stone-200/55">
+          <div>
             {products.map((product) => (
-              <ProductRow
-                key={product.id}
-                product={product}
-                isSelected={selectedIds.has(product.id)}
-                onRowClick={handleRowClick}
-              />
+              <RowShell key={product.id} delay={exitDelay(product.id)}>
+                <ProductRow
+                  product={product}
+                  isSelected={selectedIds.has(product.id)}
+                  onRowClick={handleRowClick}
+                />
+              </RowShell>
             ))}
           </div>
         ) : (
@@ -235,15 +263,16 @@ export function PatternExceptionBoard({
 
                   {/* Linhas de produtos da pista */}
                   {!isCollapsed && (
-                    <div className="divide-y divide-stone-200/55">
+                    <div>
                       {lane.items.map((product) => (
-                        <ProductRow
-                          key={product.id}
-                          product={product}
-                          compact={lane.compact}
-                          isSelected={selectedIds.has(product.id)}
-                          onRowClick={handleRowClick}
-                        />
+                        <RowShell key={product.id} delay={exitDelay(product.id)}>
+                          <ProductRow
+                            product={product}
+                            compact={lane.compact}
+                            isSelected={selectedIds.has(product.id)}
+                            onRowClick={handleRowClick}
+                          />
+                        </RowShell>
                       ))}
                     </div>
                   )}
@@ -253,6 +282,23 @@ export function PatternExceptionBoard({
           </div>
         )}
       </div>
+    </div>
+  );
+}
+
+/** Casca de cada linha: ao sair (delay definido) reduz de escala, desvanece e colapsa a altura;
+ *  as linhas de baixo sobem linearmente para ocupar o espaço. Saídas desfasadas. */
+function RowShell({ delay, children }: { delay?: number; children: React.ReactNode }) {
+  const exiting = delay !== undefined;
+  return (
+    <div
+      className="row-shell"
+      data-exiting={exiting || undefined}
+      style={exiting ? ({ "--row-delay": `${delay}ms` } as React.CSSProperties) : undefined}
+      aria-hidden={exiting || undefined}
+      inert={exiting || undefined}
+    >
+      <div className="row-shell-inner">{children}</div>
     </div>
   );
 }

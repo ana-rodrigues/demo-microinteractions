@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import { Home, Tag, Menu, X, SearchX } from "lucide-react";
 import {
   CATALOG_PRODUCTS,
@@ -13,8 +13,10 @@ import {
   GroupByField,
   applyCatalogFilters,
 } from "@/data/catalog-view";
+import { BulkActionBay } from "@/components/BulkActionBay";
 import { CatalogFilterBar } from "@/components/CatalogFilterBar";
 import { PatternExceptionBoard } from "@/components/patterns/PatternExceptionBoard";
+import { useTuning } from "@/dev/tuning";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +25,17 @@ type NavItem = "home" | "products";
 export default function App() {
   const [activeNav, setActiveNav] = useState<NavItem>("products");
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [removingIds, setRemovingIds] = useState<Set<string>>(() => new Set());
+  const [removedIds, setRemovedIds] = useState<Set<string>>(() => new Set());
+  // Simulação da resposta (normal, falhada, demorada) e tempos da saída das linhas: vêm do
+  // painel de controlo (⌘ + .). A ref dá a versão atual ao callback estável abaixo.
+  const tuning = useTuning();
+  const tuningRef = useRef(tuning);
+  tuningRef.current = tuning;
+  const catalog = useMemo(
+    () => CATALOG_PRODUCTS.filter((p) => !removedIds.has(p.id)),
+    [removedIds],
+  );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isTopCollapsed, setIsTopCollapsed] = useState(false);
   const lastScrollTop = useRef(0);
@@ -69,19 +82,19 @@ export default function App() {
   const [groupBy, setGroupBy] = useState<GroupByField>("none");
 
   const filteredProducts = useMemo(
-    () => applyCatalogFilters(CATALOG_PRODUCTS, filters, FILTER_MATCH_MODE, textQuery),
-    [filters, textQuery],
+    () => applyCatalogFilters(catalog, filters, FILTER_MATCH_MODE, textQuery),
+    [catalog, filters, textQuery],
   );
   const isFiltered = filters.length > 0 || textQuery.trim().length > 0;
 
   // Resumo rápido de triagem inspirado na faixa superior do Shopify
   const summaryMetrics = useMemo(() => {
-    const withAlerts = CATALOG_PRODUCTS.filter((p) => getProductAlerts(p).length > 0).length;
-    const lowStock = CATALOG_PRODUCTS.filter((p) => isLowStock(p)).length;
-    const outOfStock = CATALOG_PRODUCTS.filter((p) => p.stock === 0).length;
-    const incomplete = CATALOG_PRODUCTS.filter((p) => isIncompleteListing(p)).length;
+    const withAlerts = catalog.filter((p) => getProductAlerts(p).length > 0).length;
+    const lowStock = catalog.filter((p) => isLowStock(p)).length;
+    const outOfStock = catalog.filter((p) => p.stock === 0).length;
+    const incomplete = catalog.filter((p) => isIncompleteListing(p)).length;
     return { withAlerts, lowStock, outOfStock, incomplete };
-  }, []);
+  }, [catalog]);
 
   const addOrUpdateFilterRule = (rule: FilterRule) => {
     setFilters((prev) => {
@@ -165,6 +178,26 @@ export default function App() {
   };
 
   const clearSelection = () => setSelectedIds(new Set());
+
+  // Chamada simulada ao servidor
+  const removeProducts = useCallback(async (ids: string[]) => {
+    const t = tuningRef.current;
+    await new Promise((r) => setTimeout(r, t.latencyMs));
+    if (t.responseMode === "falhada") throw new Error("Falha simulada");
+    // O botão passa a "sucesso" já; as linhas animam a saída e só depois são removidas de vez
+    setRemovingIds(new Set(ids));
+    const total =
+      t.rowExitMs + Math.min(Math.max(ids.length - 1, 0) * t.rowStaggerMs, t.rowWindowMs) + 60;
+    window.setTimeout(() => {
+      setRemovedIds((prev) => new Set([...prev, ...ids]));
+      setRemovingIds(new Set());
+      setSelectedIds((prev) => {
+        const next = new Set(prev);
+        ids.forEach((id) => next.delete(id));
+        return next;
+      });
+    }, total);
+  }, []);
 
   return (
     <div className="h-dvh overflow-hidden flex flex-col md:flex-row bg-stone-100 text-stone-950">
@@ -261,7 +294,7 @@ export default function App() {
                 activeNav === "products" ? "text-stone-600" : "text-stone-400",
               )}
             >
-              {CATALOG_PRODUCTS.length}
+              {catalog.length}
             </span>
           </button>
         </nav>
@@ -305,30 +338,13 @@ export default function App() {
                   </h1>
                   <span className="rounded-[5px] bg-stone-900/[0.055] px-1.5 py-0.5 text-[11.5px] font-medium tabular-nums text-stone-600">
                     {isFiltered
-                      ? `${filteredProducts.length} de ${CATALOG_PRODUCTS.length}`
-                      : CATALOG_PRODUCTS.length}
+                      ? `${filteredProducts.length} de ${catalog.length}`
+                      : catalog.length}
                   </span>
                 </div>
-
-                {selectedIds.size > 0 && (
-                  <div className="flex items-center gap-2 rounded-[6px] border border-transparent bg-white px-2.5 py-1 text-xs shadow-control">
-                    <span className="inline-flex items-center gap-1.5 font-medium tabular-nums text-stone-800">
-                      <span className="h-1.5 w-1.5 rounded-full bg-stone-800" />
-                      {selectedIds.size} {selectedIds.size === 1 ? "selecionado" : "selecionados"}
-                    </span>
-                    <span className="h-3 w-px bg-stone-200" />
-                    <button
-                      type="button"
-                      onClick={clearSelection}
-                      className="font-medium text-stone-500 transition-colors hover:text-stone-900 cursor-pointer"
-                    >
-                      Limpar seleção
-                    </button>
-                  </div>
-                )}
               </header>
 
-              <div className="flex-1 min-h-0 flex flex-col p-4 min-w-0">
+              <div className="relative flex-1 min-h-0 flex flex-col p-4 min-w-0">
                 {/* Secção colapsável: métricas de controlo e barra de filtros */}
                 <div
                   className={cn(
@@ -443,7 +459,7 @@ export default function App() {
 
                   {/* Barra de pesquisa, filtros e agrupamento numa superfície independente */}
                   <CatalogFilterBar
-                    allProducts={CATALOG_PRODUCTS}
+                    allProducts={catalog}
                     textQuery={textQuery}
                     onChangeTextQuery={setTextQuery}
                     filters={filters}
@@ -484,9 +500,16 @@ export default function App() {
                       onSelectRange={selectRange}
                       onBodyScroll={handleTableScroll}
                       onBodyWheel={handleTableWheel}
+                      exitingIds={removingIds}
                     />
                   )}
                 </div>
+
+                <BulkActionBay
+                  selectedIds={[...selectedIds]}
+                  onRemove={removeProducts}
+                  onClearSelection={clearSelection}
+                />
               </div>
             </div>
           )}

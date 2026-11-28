@@ -1,0 +1,2926 @@
+[
+  {
+    "id": "INST-000001",
+    "name": "Baixo Acústico Epiphone Studio",
+    "brand": "Epiphone",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "baixo",
+      "graves"
+    ],
+    "price": 428.95,
+    "stock": 25,
+    "imagePath": "/images/products/INST-000001.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000002",
+    "name": "Correia de Guitarra Fender",
+    "brand": "Fender",
+    "status": "arquivado",
+    "category": null,
+    "tags": [
+      "efeitos"
+    ],
+    "price": 89.9,
+    "stock": 24,
+    "imagePath": "/images/products/INST-000002.jpg",
+    "description": "Essencial para qualquer músico, em casa ou em tournée. Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000003",
+    "name": "Cabeça de Amplificador Korg",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio"
+    ],
+    "price": 434.9,
+    "stock": 1,
+    "imagePath": "/images/products/INST-000003.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000004",
+    "name": "Clarinete Yamaha Studio",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal",
+      "escola"
+    ],
+    "price": 14.99,
+    "stock": 10,
+    "imagePath": null,
+    "description": "Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000005",
+    "name": "Cabeça de Amplificador Roland",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "valvular",
+      "amplificador"
+    ],
+    "price": 470.9,
+    "stock": 19,
+    "imagePath": "/images/products/INST-000005.jpg",
+    "description": "Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000006",
+    "name": "Guitarra Semi-Acústica Player",
+    "brand": "Epiphone",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "cordas"
+    ],
+    "price": 452.5,
+    "stock": 17,
+    "imagePath": "/images/products/INST-000006.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas. Afinação estável e acabamento cuidado."
+  },
+  {
+    "id": "INST-000007",
+    "name": "Pedal de Efeitos Korg Series 2",
+    "brand": "Korg",
+    "status": "arquivado",
+    "category": "Acessórios",
+    "tags": [
+      "afinação"
+    ],
+    "price": 91.99,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000007.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000008",
+    "name": "Ukulele Soprano Yamaha Classic",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "escola",
+      "orquestra"
+    ],
+    "price": 430.99,
+    "stock": 0,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000009",
+    "name": "Flauta Transversal Yamaha",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": null,
+    "tags": [
+      "metal"
+    ],
+    "price": 178.9,
+    "stock": 10,
+    "imagePath": "/images/products/INST-000009.jpg",
+    "description": "Indicado para escolas de música e bandas filarmónicas. Acabamento brilhante e mecanismo suave."
+  },
+  {
+    "id": "INST-000010",
+    "name": "Afinador Digital Roland",
+    "brand": "Roland",
+    "status": "rascunho",
+    "category": "Acessórios",
+    "tags": [
+      "cordas",
+      "afinação"
+    ],
+    "price": 29.99,
+    "stock": 44,
+    "imagePath": "/images/products/INST-000010.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos. Ótima relação qualidade-preço."
+  },
+  {
+    "id": "INST-000011",
+    "name": "Pratos Crash Roland Pro",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos"
+    ],
+    "price": 32.49,
+    "stock": 33,
+    "imagePath": "/images/products/INST-000011.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000012",
+    "name": "Flauta Transversal Pearl",
+    "brand": "Pearl",
+    "status": "rascunho",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "escola"
+    ],
+    "price": 329.9,
+    "stock": 48,
+    "imagePath": "/images/products/INST-000012.jpg",
+    "description": "Acabamento brilhante e mecanismo suave. Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000013",
+    "name": "Afinador Digital Cordoba",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "efeitos",
+      "cordas"
+    ],
+    "price": 108.99,
+    "stock": 48,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000014",
+    "name": "Bateria Eletrónica Roland",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "bateria",
+      "percussão",
+      "pratos",
+      "estúdio",
+      "estúdio",
+      "sunburst",
+      "portátil"
+    ],
+    "price": 345.9,
+    "stock": 35,
+    "imagePath": "/images/products/INST-000014.jpg",
+    "description": "Ferragens robustas e montagem simples. Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000015",
+    "name": "Amplificador de Baixo Korg",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "valvular"
+    ],
+    "price": 273.49,
+    "stock": 46,
+    "imagePath": "/images/products/INST-000015.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000016",
+    "name": "Amplificador Combo Yamaha Plus",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "áudio",
+      "amplificador"
+    ],
+    "price": 85.99,
+    "stock": 8,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000017",
+    "name": "Baixo 5 Cordas Yamaha Plus",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "elétrico",
+      "graves"
+    ],
+    "price": 304.5,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000017.jpg",
+    "description": "Eletrónica ativa com timbre versátil para vários estilos. Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000018",
+    "name": "Baixo 5 Cordas Ibanez Ultra",
+    "brand": "Ibanez",
+    "status": "rascunho",
+    "category": null,
+    "tags": [
+      "elétrico"
+    ],
+    "price": 9999.0,
+    "stock": 20,
+    "imagePath": "/images/products/INST-000018.jpg",
+    "description": "Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000019",
+    "name": "Amplificador Combo Korg Junior",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": null,
+    "tags": [],
+    "price": 0.0,
+    "stock": 14,
+    "imagePath": "/images/products/INST-000019.jpg",
+    "description": "Robusto e fiável para ensaios e concertos. Entradas auxiliares e saída para auscultadores. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000020",
+    "name": "Amplificador de Baixo Korg Pro",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "áudio"
+    ],
+    "price": 206.49,
+    "stock": 2,
+    "imagePath": null,
+    "description": "Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000021",
+    "name": "Caixa de Bateria Yamaha Junior",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "bateria",
+      "estúdio"
+    ],
+    "price": 436.99,
+    "stock": 30,
+    "imagePath": "/images/products/INST-000021.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000022",
+    "name": "Bateria Acústica Yamaha Deluxe",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "estúdio",
+      "pratos"
+    ],
+    "price": 392.49,
+    "stock": 40,
+    "imagePath": "/images/products/INST-000022.jpg",
+    "description": "Ferragens robustas e montagem simples. Ressonância cheia e ataque preciso em cada pancada. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Ferragens robustas e montagem simples."
+  },
+  {
+    "id": "INST-000023",
+    "name": "Controlador MIDI Yamaha Ultra",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "piano",
+      "teclado"
+    ],
+    "price": 474.99,
+    "stock": 43,
+    "imagePath": "/images/products/INST-000023.jpg",
+    "description": "Teclas com resposta dinâmica e sons realistas."
+  },
+  {
+    "id": "INST-000024",
+    "name": "Correia de Guitarra Cordoba",
+    "brand": "Cordoba",
+    "status": "arquivado",
+    "category": "Acessórios",
+    "tags": [
+      "acessório"
+    ],
+    "price": 143.99,
+    "stock": 0,
+    "imagePath": null,
+    "description": "Essencial para qualquer músico, em casa ou em tournée. Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000025",
+    "name": "Controlador MIDI Korg Custom",
+    "brand": "Korg",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "teclado",
+      "midi"
+    ],
+    "price": 19.49,
+    "stock": 40,
+    "imagePath": "/images/products/INST-000025.jpg",
+    "description": "Ligação USB e MIDI para gravar em casa ou em estúdio. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Teclas com resposta dinâmica e sons realistas."
+  },
+  {
+    "id": "INST-000026",
+    "name": "Pedal de Efeitos Fender",
+    "brand": "Fender",
+    "status": "rascunho",
+    "category": "Acessórios",
+    "tags": [
+      "cordas",
+      "acessório",
+      "afinação",
+      "transporte",
+      "profissional",
+      "edição limitada",
+      "madeira"
+    ],
+    "price": 352.99,
+    "stock": 42,
+    "imagePath": null,
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000027",
+    "name": "Pedal de Efeitos Korg Deluxe",
+    "brand": "Korg",
+    "status": "arquivado",
+    "category": "Acessórios",
+    "tags": [
+      "cordas"
+    ],
+    "price": 169.99,
+    "stock": 43,
+    "imagePath": "/images/products/INST-000027.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000028",
+    "name": "Amplificador Combo Korg Player",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "amplificador"
+    ],
+    "price": 366.99,
+    "stock": 25,
+    "imagePath": null,
+    "description": "Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000029",
+    "name": "Clarinete Yamaha Junior",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "sopro",
+      "escola"
+    ],
+    "price": 341.9,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000029.jpg",
+    "description": "Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000030",
+    "name": "Saxofone Alto Cordoba Series 2",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "orquestra",
+      "metal"
+    ],
+    "price": 100.49,
+    "stock": 39,
+    "imagePath": "/images/products/INST-000030.jpg",
+    "description": "Acabamento brilhante e mecanismo suave. Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000031",
+    "name": "Pratos Crash Yamaha Custom",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "bateria"
+    ],
+    "price": 152.99,
+    "stock": 9999,
+    "imagePath": "/images/products/INST-000031.jpg",
+    "description": "Ferragens robustas e montagem simples. Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000032",
+    "name": "Bateria Eletrónica Yamaha",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos",
+      "percussão"
+    ],
+    "price": 153.95,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000032.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo. Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000033",
+    "name": "Amplificador Combo Roland",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio",
+      "valvular"
+    ],
+    "price": 398.5,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000033.jpg",
+    "description": "Robusto e fiável para ensaios e concertos. Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000034",
+    "name": "Bateria Acústica Pearl Custom",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [],
+    "price": 349.95,
+    "stock": 29,
+    "imagePath": "/images/products/INST-000034.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo. Ferragens robustas e montagem simples."
+  },
+  {
+    "id": "INST-000035",
+    "name": "Pratos Crash Roland Deluxe",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos",
+      "percussão"
+    ],
+    "price": 9999.0,
+    "stock": 22,
+    "imagePath": "/images/products/INST-000035.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000036",
+    "name": "Afinador Digital Ibanez Pro",
+    "brand": "Ibanez",
+    "status": "arquivado",
+    "category": "Acessórios",
+    "tags": [
+      "cordas"
+    ],
+    "price": 120.49,
+    "stock": 36,
+    "imagePath": null,
+    "description": "Ótima relação qualidade-preço. Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000037",
+    "name": "Guitarra Clássica Ibanez",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "elétrica"
+    ],
+    "price": 17.49,
+    "stock": 5,
+    "imagePath": "/images/products/INST-000037.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000038",
+    "name": "Guitarra Clássica Fender Ultra",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "guitarra",
+      "iniciante"
+    ],
+    "price": 303.9,
+    "stock": 36,
+    "imagePath": "/images/products/INST-000038.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco. Afinação estável e acabamento cuidado."
+  },
+  {
+    "id": "INST-000039",
+    "name": "Baixo Acústico Fender Plus",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "baixo"
+    ],
+    "price": 215.99,
+    "stock": 10,
+    "imagePath": "/images/products/INST-000039.jpg",
+    "description": "Graves profundos e definidos, com escala confortável."
+  },
+  {
+    "id": "INST-000040",
+    "name": "Baixo Elétrico Epiphone",
+    "brand": "Epiphone",
+    "status": "rascunho",
+    "category": "Baixos",
+    "tags": [
+      "cordas",
+      "graves"
+    ],
+    "price": 204.99,
+    "stock": 34,
+    "imagePath": "/images/products/INST-000040.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000041",
+    "name": "Controlador MIDI Yamaha Custom",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "palco"
+    ],
+    "price": 388.99,
+    "stock": 19,
+    "imagePath": "/images/products/INST-000041.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000042",
+    "name": "Afinador Digital Ibanez",
+    "brand": "Ibanez",
+    "status": "rascunho",
+    "category": "Acessórios",
+    "tags": [
+      "cordas"
+    ],
+    "price": 98.95,
+    "stock": 10,
+    "imagePath": "/images/products/INST-000042.jpg",
+    "description": "Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000043",
+    "name": "Pratos Crash Yamaha Mk II",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "percussão"
+    ],
+    "price": 157.49,
+    "stock": 24,
+    "imagePath": null,
+    "description": "Ressonância cheia e ataque preciso em cada pancada. Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000044",
+    "name": "Teclado Arranjador Yamaha",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "piano"
+    ],
+    "price": 475.9,
+    "stock": 15,
+    "imagePath": "/images/products/INST-000044.jpg",
+    "description": "Teclas com resposta dinâmica e sons realistas."
+  },
+  {
+    "id": "INST-000045",
+    "name": "Baixo 5 Cordas Epiphone Ultra",
+    "brand": "Epiphone",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "elétrico",
+      "baixo"
+    ],
+    "price": 249.49,
+    "stock": 25,
+    "imagePath": "/images/products/INST-000045.jpg",
+    "description": "Eletrónica ativa com timbre versátil para vários estilos. Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000046",
+    "name": "Pratos Crash Pearl Standard",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos",
+      "bateria"
+    ],
+    "price": 56.5,
+    "stock": 49,
+    "imagePath": "/images/products/INST-000046.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000047",
+    "name": "Gaita de Boca Cordoba Standard",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal",
+      "orquestra"
+    ],
+    "price": 102.95,
+    "stock": 33,
+    "imagePath": null,
+    "description": "Afinação precisa e resposta rápida em todos os registos. Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000048",
+    "name": "Sintetizador Korg Deluxe",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "piano"
+    ],
+    "price": 178.99,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000048.jpg",
+    "description": "Ligação USB e MIDI para gravar em casa ou em estúdio. Design compacto, fácil de transportar."
+  },
+  {
+    "id": "INST-000049",
+    "name": "Saxofone Alto Pearl Mk II",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "escola",
+      "orquestra"
+    ],
+    "price": 69.99,
+    "stock": 31,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000050",
+    "name": "Saxofone Alto Pearl Signature",
+    "brand": "Pearl",
+    "status": "rascunho",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal",
+      "sopro"
+    ],
+    "price": 106.95,
+    "stock": 29,
+    "imagePath": null,
+    "description": "Acabamento brilhante e mecanismo suave. Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000051",
+    "name": "Flauta Transversal Yamaha Azul",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal",
+      "escola",
+      "orquestra",
+      "sopro",
+      "promoção",
+      "portátil",
+      "sunburst"
+    ],
+    "price": 419.5,
+    "stock": 16,
+    "imagePath": "/images/products/INST-000051.jpg",
+    "description": "Acabamento brilhante e mecanismo suave. Afinação precisa e resposta rápida em todos os registos."
+  },
+  {
+    "id": "INST-000052",
+    "name": "Amplificador Combo Korg Classic – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "amplificador",
+      "valvular"
+    ],
+    "price": 436.5,
+    "stock": 37,
+    "imagePath": "/images/products/INST-000052.jpg",
+    "description": "Robusto e fiável para ensaios e concertos. Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000053",
+    "name": "Cajón Flamenco Yamaha Classic",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "estúdio"
+    ],
+    "price": 107.95,
+    "stock": 38,
+    "imagePath": "/images/products/INST-000053.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000054",
+    "name": "Sintetizador Korg Essential",
+    "brand": "Korg",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "teclado",
+      "digital"
+    ],
+    "price": 381.9,
+    "stock": 43,
+    "imagePath": "/images/products/INST-000054.jpg",
+    "description": "Teclas com resposta dinâmica e sons realistas. Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000055",
+    "name": "Amplificador Combo Korg Deluxe – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [],
+    "price": 0.0,
+    "stock": 48,
+    "imagePath": null,
+    "description": "Entradas auxiliares e saída para auscultadores. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000056",
+    "name": "Baixo Elétrico Epiphone Plus",
+    "brand": "Epiphone",
+    "status": "arquivado",
+    "category": "Baixos",
+    "tags": [
+      "elétrico"
+    ],
+    "price": 17.49,
+    "stock": 15,
+    "imagePath": "/images/products/INST-000056.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000057",
+    "name": "Bateria Eletrónica Roland Pro",
+    "brand": "Roland",
+    "status": "arquivado",
+    "category": null,
+    "tags": [
+      "pratos",
+      "estúdio"
+    ],
+    "price": 364.99,
+    "stock": 47,
+    "imagePath": "/images/products/INST-000057.jpg",
+    "description": "Ferragens robustas e montagem simples. Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000058",
+    "name": "Saxofone Alto Pearl Player",
+    "brand": "Pearl",
+    "status": "arquivado",
+    "category": null,
+    "tags": [
+      "escola"
+    ],
+    "price": 126.49,
+    "stock": 11,
+    "imagePath": "/images/products/INST-000058.jpg",
+    "description": "Afinação precisa e resposta rápida em todos os registos. Acabamento brilhante e mecanismo suave."
+  },
+  {
+    "id": "INST-000059",
+    "name": "Caixa de Bateria Pearl",
+    "brand": "Pearl",
+    "status": "rascunho",
+    "category": null,
+    "tags": [
+      "bateria",
+      "percussão"
+    ],
+    "price": 193.9,
+    "stock": 33,
+    "imagePath": "/images/products/INST-000059.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000060",
+    "name": "Amplificador Combo Korg Studio",
+    "brand": "Korg",
+    "status": "arquivado",
+    "category": "Amplificadores",
+    "tags": [
+      "áudio",
+      "ensaio"
+    ],
+    "price": 477.95,
+    "stock": 15,
+    "imagePath": "/images/products/INST-000060.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000061",
+    "name": "Capotraste Korg Custom",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [],
+    "price": 471.9,
+    "stock": 49,
+    "imagePath": null,
+    "description": "Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000062",
+    "name": "Cajón Flamenco Yamaha Ultra",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos",
+      "bateria"
+    ],
+    "price": 206.99,
+    "stock": 36,
+    "imagePath": "/images/products/INST-000062.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000063",
+    "name": "Caixa de Bateria Roland Player",
+    "brand": "Roland",
+    "status": "arquivado",
+    "category": "Bateria e Percussão",
+    "tags": [],
+    "price": 212.9,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000063.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000064",
+    "name": "Ukulele Soprano Pearl Plus",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "escola"
+    ],
+    "price": 122.49,
+    "stock": 18,
+    "imagePath": null,
+    "description": "Acabamento brilhante e mecanismo suave. Afinação precisa e resposta rápida em todos os registos."
+  },
+  {
+    "id": "INST-000065",
+    "name": "Bolsa Acolchoada Fender",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "transporte",
+      "acessório"
+    ],
+    "price": 306.9,
+    "stock": 14,
+    "imagePath": "/images/products/INST-000065.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000066",
+    "name": "Controlador MIDI Yamaha Studio",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "palco"
+    ],
+    "price": 458.9,
+    "stock": 5,
+    "imagePath": "/images/products/INST-000066.jpg",
+    "description": "Teclas com resposta dinâmica e sons realistas. Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000067",
+    "name": "Clarinete Cordoba Ultra",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal"
+    ],
+    "price": 48.5,
+    "stock": 20,
+    "imagePath": "/images/products/INST-000067.jpg",
+    "description": "Acabamento brilhante e mecanismo suave. Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000068",
+    "name": "Guitarra Elétrica Yamaha",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Guitarras",
+    "tags": [
+      "acústica"
+    ],
+    "price": 198.49,
+    "stock": 49,
+    "imagePath": "/images/products/INST-000068.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000069",
+    "name": "Controlador MIDI Yamaha Plus",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "teclado",
+      "piano"
+    ],
+    "price": 251.99,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000069.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000070",
+    "name": "Amplificador de Baixo Yamaha",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio"
+    ],
+    "price": 9999.0,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000070.jpg",
+    "description": "Robusto e fiável para ensaios e concertos. Entradas auxiliares e saída para auscultadores. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000071",
+    "name": "Baixo Elétrico Fender Custom",
+    "brand": "Fender",
+    "status": "arquivado",
+    "category": "Baixos",
+    "tags": [
+      "baixo"
+    ],
+    "price": 130.95,
+    "stock": 14,
+    "imagePath": "/images/products/INST-000071.jpg",
+    "description": "Eletrónica ativa com timbre versátil para vários estilos. Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000072",
+    "name": "Capotraste Roland Player",
+    "brand": "Roland",
+    "status": "arquivado",
+    "category": "Acessórios",
+    "tags": [],
+    "price": 345.99,
+    "stock": 37,
+    "imagePath": null,
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos. Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000073",
+    "name": "Correia de Guitarra Korg Mk II",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "afinação"
+    ],
+    "price": 60.49,
+    "stock": 3,
+    "imagePath": "/images/products/INST-000073.jpg",
+    "description": "Essencial para qualquer músico, em casa ou em tournée. Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000074",
+    "name": "Piano Digital Roland Plus",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "piano"
+    ],
+    "price": 338.49,
+    "stock": 44,
+    "imagePath": "/images/products/INST-000074.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000075",
+    "name": "Guitarra Clássica Fender",
+    "brand": "Fender",
+    "status": "rascunho",
+    "category": "Guitarras",
+    "tags": [
+      "guitarra"
+    ],
+    "price": 434.99,
+    "stock": 41,
+    "imagePath": "/images/products/INST-000075.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000076",
+    "name": "Piano Digital Roland Custom",
+    "brand": "Roland",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "palco"
+    ],
+    "price": 138.99,
+    "stock": 17,
+    "imagePath": "/images/products/INST-000076.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000077",
+    "name": "Guitarra Acústica Fender",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "clássica"
+    ],
+    "price": 175.99,
+    "stock": 17,
+    "imagePath": "/images/products/INST-000077.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas. Afinação estável e acabamento cuidado."
+  },
+  {
+    "id": "INST-000078",
+    "name": "Palhetas (pack) Cordoba Pro",
+    "brand": "Cordoba",
+    "status": "rascunho",
+    "category": "Acessórios",
+    "tags": [
+      "transporte"
+    ],
+    "price": 239.99,
+    "stock": 29,
+    "imagePath": "/images/products/INST-000078.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000079",
+    "name": "Amplificador de Baixo Roland",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio",
+      "valvular"
+    ],
+    "price": 25.99,
+    "stock": 36,
+    "imagePath": "/images/products/INST-000079.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores. Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000080",
+    "name": "Cajón Flamenco Roland Pro – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "percussão",
+      "bateria"
+    ],
+    "price": 74.9,
+    "stock": 45,
+    "imagePath": "/images/products/INST-000080.jpg",
+    "description": "Ferragens robustas e montagem simples. Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000081",
+    "name": "Pratos Crash Roland Series 2",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "percussão"
+    ],
+    "price": 230.99,
+    "stock": 20,
+    "imagePath": "/images/products/INST-000081.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000082",
+    "name": "Cajón Flamenco Yamaha Series 2",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos"
+    ],
+    "price": 228.9,
+    "stock": 3,
+    "imagePath": "/images/products/INST-000082.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada. Ferragens robustas e montagem simples."
+  },
+  {
+    "id": "INST-000083",
+    "name": "Guitarra Elétrica Fender Pro",
+    "brand": "Fender",
+    "status": "rascunho",
+    "category": "Guitarras",
+    "tags": [
+      "iniciante"
+    ],
+    "price": 388.9,
+    "stock": 14,
+    "imagePath": "/images/products/INST-000083.jpg",
+    "description": "Afinação estável e acabamento cuidado. Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000084",
+    "name": "Cajón Flamenco Yamaha Plus",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos"
+    ],
+    "price": 317.9,
+    "stock": 28,
+    "imagePath": "/images/products/INST-000084.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000085",
+    "name": "Amplificador Combo Roland Plus",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [],
+    "price": 400.9,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000085.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000086",
+    "name": "Gaita de Boca Pearl Player",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "escola"
+    ],
+    "price": 24.5,
+    "stock": 23,
+    "imagePath": "/images/products/INST-000086.jpg",
+    "description": "Indicado para escolas de música e bandas filarmónicas. Acabamento brilhante e mecanismo suave."
+  },
+  {
+    "id": "INST-000087",
+    "name": "Guitarra Acústica Ibanez",
+    "brand": "Ibanez",
+    "status": "rascunho",
+    "category": null,
+    "tags": [
+      "guitarra",
+      "cordas"
+    ],
+    "price": 389.49,
+    "stock": 1,
+    "imagePath": null,
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000088",
+    "name": "Caixa de Bateria Yamaha Studio",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos",
+      "estúdio"
+    ],
+    "price": 315.99,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000088.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000089",
+    "name": "Baixo 5 Cordas Fender Pro",
+    "brand": "Fender",
+    "status": "rascunho",
+    "category": "Baixos",
+    "tags": [
+      "elétrico",
+      "cordas"
+    ],
+    "price": 320.99,
+    "stock": 32,
+    "imagePath": "/images/products/INST-000089.jpg",
+    "description": "Graves profundos e definidos, com escala confortável. Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000090",
+    "name": "Piano Digital Korg Custom",
+    "brand": "Korg",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "palco",
+      "digital"
+    ],
+    "price": 33.5,
+    "stock": 31,
+    "imagePath": "/images/products/INST-000090.jpg",
+    "description": "Teclas com resposta dinâmica e sons realistas."
+  },
+  {
+    "id": "INST-000091",
+    "name": "Baixo Acústico Epiphone Custom",
+    "brand": "Epiphone",
+    "status": "rascunho",
+    "category": "Baixos",
+    "tags": [
+      "baixo"
+    ],
+    "price": 264.49,
+    "stock": 33,
+    "imagePath": "/images/products/INST-000091.jpg",
+    "description": "Graves profundos e definidos, com escala confortável."
+  },
+  {
+    "id": "INST-000092",
+    "name": "Bateria Eletrónica Roland Azul",
+    "brand": "Roland",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "bateria",
+      "percussão"
+    ],
+    "price": 9999.0,
+    "stock": 8,
+    "imagePath": "/images/products/INST-000092.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada. Ferragens robustas e montagem simples."
+  },
+  {
+    "id": "INST-000093",
+    "name": "Guitarra Semi-Acústica Custom",
+    "brand": "Epiphone",
+    "status": "rascunho",
+    "category": "Guitarras",
+    "tags": [
+      "guitarra",
+      "elétrica"
+    ],
+    "price": 97.99,
+    "stock": 45,
+    "imagePath": "/images/products/INST-000093.jpg",
+    "description": "Afinação estável e acabamento cuidado. Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000094",
+    "name": "Guitarra Semi-Acústica Yamaha",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Guitarras",
+    "tags": [
+      "elétrica",
+      "iniciante"
+    ],
+    "price": 123.9,
+    "stock": 16,
+    "imagePath": "/images/products/INST-000094.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000095",
+    "name": "Piano Digital Yamaha Studio",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "midi",
+      "palco"
+    ],
+    "price": 358.95,
+    "stock": 47,
+    "imagePath": "/images/products/INST-000095.jpg",
+    "description": "Design compacto, fácil de transportar. Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000096",
+    "name": "Baixo Elétrico Yamaha Mk II – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "graves",
+      "elétrico"
+    ],
+    "price": 38.9,
+    "stock": 38,
+    "imagePath": "/images/products/INST-000096.jpg",
+    "description": "Eletrónica ativa com timbre versátil para vários estilos."
+  },
+  {
+    "id": "INST-000097",
+    "name": "Bateria Acústica Yamaha",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "bateria",
+      "pratos"
+    ],
+    "price": 452.99,
+    "stock": 11,
+    "imagePath": "/images/products/INST-000097.jpg",
+    "description": "Ferragens robustas e montagem simples. Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000098",
+    "name": "Cajón Flamenco Roland Junior",
+    "brand": "Roland",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "bateria",
+      "percussão",
+      "estúdio",
+      "pratos",
+      "promoção",
+      "profissional",
+      "madeira"
+    ],
+    "price": 234.95,
+    "stock": 39,
+    "imagePath": null,
+    "description": "Ferragens robustas e montagem simples. Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000099",
+    "name": "Pratos Crash Yamaha Standard",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "bateria",
+      "percussão"
+    ],
+    "price": 58.95,
+    "stock": 49,
+    "imagePath": "/images/products/INST-000099.jpg",
+    "description": "Ferragens robustas e montagem simples. Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000100",
+    "name": "Pedal de Efeitos Roland Studio",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "efeitos"
+    ],
+    "price": 349.5,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000100.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000101",
+    "name": "Controlador MIDI Korg Studio",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "digital"
+    ],
+    "price": 296.99,
+    "stock": 47,
+    "imagePath": "/images/products/INST-000101.jpg",
+    "description": "Teclas com resposta dinâmica e sons realistas. Design compacto, fácil de transportar."
+  },
+  {
+    "id": "INST-000102",
+    "name": "Palhetas (pack) Cordoba Deluxe",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "afinação",
+      "cordas"
+    ],
+    "price": 496.5,
+    "stock": 27,
+    "imagePath": "/images/products/INST-000102.jpg",
+    "description": "Essencial para qualquer músico, em casa ou em tournée. Ótima relação qualidade-preço."
+  },
+  {
+    "id": "INST-000103",
+    "name": "Baixo Elétrico Ibanez Custom – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "graves"
+    ],
+    "price": 458.99,
+    "stock": 45,
+    "imagePath": null,
+    "description": "Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000104",
+    "name": "Bateria Eletrónica Pearl",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "estúdio"
+    ],
+    "price": 32.99,
+    "stock": 29,
+    "imagePath": null,
+    "description": "Excelente para ensaios, aulas e atuações ao vivo. Ferragens robustas e montagem simples."
+  },
+  {
+    "id": "INST-000105",
+    "name": "Baixo Acústico Ibanez",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [],
+    "price": 357.95,
+    "stock": 34,
+    "imagePath": null,
+    "description": "Eletrónica ativa com timbre versátil para vários estilos. Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000106",
+    "name": "Amplificador Combo Korg Plus",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "valvular"
+    ],
+    "price": 36.49,
+    "stock": 36,
+    "imagePath": "/images/products/INST-000106.jpg",
+    "description": "Robusto e fiável para ensaios e concertos. Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000107",
+    "name": "Pedal de Efeitos Roland Pro",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "cordas"
+    ],
+    "price": 149.99,
+    "stock": 38,
+    "imagePath": "/images/products/INST-000107.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000108",
+    "name": "Guitarra Semi-Acústica Ibanez",
+    "brand": "Ibanez",
+    "status": "arquivado",
+    "category": "Guitarras",
+    "tags": [
+      "guitarra",
+      "acústica"
+    ],
+    "price": 267.9,
+    "stock": 21,
+    "imagePath": "/images/products/INST-000108.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas. Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000109",
+    "name": "Baixo Acústico Fender Pro",
+    "brand": "Fender",
+    "status": "arquivado",
+    "category": "Baixos",
+    "tags": [
+      "cordas",
+      "baixo"
+    ],
+    "price": 29.9,
+    "stock": 36,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000110",
+    "name": "Pedal de Efeitos Ibanez Ultra",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "efeitos",
+      "acessório"
+    ],
+    "price": 473.99,
+    "stock": 1,
+    "imagePath": "/images/products/INST-000110.jpg",
+    "description": "Essencial para qualquer músico, em casa ou em tournée. Ótima relação qualidade-preço."
+  },
+  {
+    "id": "INST-000111",
+    "name": "Amplificador Combo Korg Custom",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "áudio"
+    ],
+    "price": 224.49,
+    "stock": 45,
+    "imagePath": "/images/products/INST-000111.jpg",
+    "description": "Som limpo e potente com distorção quente. Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000112",
+    "name": "Gaita de Boca Cordoba Junior",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "orquestra"
+    ],
+    "price": 159.99,
+    "stock": 6,
+    "imagePath": "/images/products/INST-000112.jpg",
+    "description": "Afinação precisa e resposta rápida em todos os registos. Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000113",
+    "name": "Baixo 5 Cordas Fender Deluxe",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "elétrico"
+    ],
+    "price": 457.99,
+    "stock": 8,
+    "imagePath": "/images/products/INST-000113.jpg",
+    "description": "Eletrónica ativa com timbre versátil para vários estilos. Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000114",
+    "name": "Afinador Digital Fender",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "efeitos",
+      "afinação",
+      "acessório",
+      "transporte",
+      "palco",
+      "preto",
+      "oferta de envio"
+    ],
+    "price": 426.49,
+    "stock": 17,
+    "imagePath": null,
+    "description": "Ótima relação qualidade-preço. Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000115",
+    "name": "Pedal de Efeitos Ibanez Studio",
+    "brand": "Ibanez",
+    "status": "arquivado",
+    "category": "Acessórios",
+    "tags": [
+      "acessório",
+      "afinação"
+    ],
+    "price": 113.99,
+    "stock": 0,
+    "imagePath": null,
+    "description": "Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000116",
+    "name": "Controlador MIDI Korg Plus",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "digital",
+      "teclado"
+    ],
+    "price": 395.49,
+    "stock": 18,
+    "imagePath": "/images/products/INST-000116.jpg",
+    "description": "Ligação USB e MIDI para gravar em casa ou em estúdio. Teclas com resposta dinâmica e sons realistas."
+  },
+  {
+    "id": "INST-000117",
+    "name": "Clarinete Pearl Custom",
+    "brand": "Pearl",
+    "status": "rascunho",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal",
+      "orquestra",
+      "escola",
+      "sopro",
+      "madeira",
+      "oferta de envio",
+      "palco"
+    ],
+    "price": 483.99,
+    "stock": 39,
+    "imagePath": "/images/products/INST-000117.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000118",
+    "name": "Controlador MIDI Roland Pro",
+    "brand": "Roland",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "palco"
+    ],
+    "price": 160.9,
+    "stock": 12,
+    "imagePath": "/images/products/INST-000118.jpg",
+    "description": "Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000119",
+    "name": "Afinador Digital Korg Mk II",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "afinação",
+      "transporte",
+      "acessório",
+      "cordas",
+      "sunburst",
+      "estúdio",
+      "principiante"
+    ],
+    "price": 337.99,
+    "stock": 9,
+    "imagePath": null,
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos. Essencial para qualquer músico, em casa ou em tournée. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000120",
+    "name": "Baixo Elétrico Yamaha Studio",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Baixos",
+    "tags": [
+      "graves"
+    ],
+    "price": 195.99,
+    "stock": 42,
+    "imagePath": "/images/products/INST-000120.jpg",
+    "description": "Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000121",
+    "name": "Baixo Acústico Yamaha Deluxe",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "cordas"
+    ],
+    "price": 281.9,
+    "stock": 31,
+    "imagePath": "/images/products/INST-000121.jpg",
+    "description": "Corpo leve e equilibrado para sessões longas. Eletrónica ativa com timbre versátil para vários estilos."
+  },
+  {
+    "id": "INST-000122",
+    "name": "Baixo Elétrico Fender Ultra",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [],
+    "price": 70.9,
+    "stock": 22,
+    "imagePath": "/images/products/INST-000122.jpg",
+    "description": "Graves profundos e definidos, com escala confortável. Eletrónica ativa com timbre versátil para vários estilos."
+  },
+  {
+    "id": "INST-000123",
+    "name": "Pedal de Efeitos Cordoba Pro",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "transporte"
+    ],
+    "price": 54.99,
+    "stock": 49,
+    "imagePath": "/images/products/INST-000123.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000124",
+    "name": "Clarinete Cordoba Ultra Preto",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "escola",
+      "sopro"
+    ],
+    "price": 374.49,
+    "stock": 50,
+    "imagePath": null,
+    "description": "Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000125",
+    "name": "Amplificador Combo Roland Azul",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [],
+    "price": 76.95,
+    "stock": 11,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000126",
+    "name": "Guitarra Semi-Acústica Ultra",
+    "brand": "Epiphone",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "clássica",
+      "acústica"
+    ],
+    "price": 403.99,
+    "stock": 42,
+    "imagePath": "/images/products/INST-000126.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000127",
+    "name": "Piano Digital Yamaha Mk II",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "piano",
+      "palco"
+    ],
+    "price": 403.5,
+    "stock": 4,
+    "imagePath": "/images/products/INST-000127.jpg",
+    "description": "Teclas com resposta dinâmica e sons realistas."
+  },
+  {
+    "id": "INST-000128",
+    "name": "Amplificador Combo Roland Pro",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "áudio",
+      "amplificador"
+    ],
+    "price": 308.9,
+    "stock": 9,
+    "imagePath": "/images/products/INST-000128.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000129",
+    "name": "Cajón Flamenco Roland Custom",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "bateria"
+    ],
+    "price": 230.5,
+    "stock": 22,
+    "imagePath": "/images/products/INST-000129.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000130",
+    "name": "Conjunto de Cordas Korg",
+    "brand": "Korg",
+    "status": "arquivado",
+    "category": "Acessórios",
+    "tags": [
+      "efeitos",
+      "afinação",
+      "acessório",
+      "cordas",
+      "preto",
+      "madeira",
+      "oferta de envio"
+    ],
+    "price": 0.0,
+    "stock": 23,
+    "imagePath": "/images/products/INST-000130.jpg",
+    "description": "Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000131",
+    "name": "Guitarra Clássica Yamaha",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "cordas",
+      "iniciante"
+    ],
+    "price": 318.95,
+    "stock": 31,
+    "imagePath": "/images/products/INST-000131.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000132",
+    "name": "Guitarra Acústica Ibanez Azul",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [],
+    "price": 325.49,
+    "stock": 25,
+    "imagePath": "/images/products/INST-000132.jpg",
+    "description": "Afinação estável e acabamento cuidado. Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000133",
+    "name": "Afinador Digital Roland Mk II",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "afinação",
+      "acessório"
+    ],
+    "price": 223.95,
+    "stock": 25,
+    "imagePath": "/images/products/INST-000133.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos. Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000134",
+    "name": "Palhetas (pack) Fender Mk II",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "cordas",
+      "efeitos"
+    ],
+    "price": 26.95,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000134.jpg",
+    "description": "Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000135",
+    "name": "Guitarra Elétrica Yamaha Ultra",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "clássica"
+    ],
+    "price": 176.49,
+    "stock": 36,
+    "imagePath": "/images/products/INST-000135.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco. Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000136",
+    "name": "Caixa de Bateria Roland Junior",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "estúdio",
+      "bateria"
+    ],
+    "price": 136.9,
+    "stock": 9999,
+    "imagePath": "/images/products/INST-000136.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000137",
+    "name": "Amplificador Combo Yamaha",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio"
+    ],
+    "price": 172.99,
+    "stock": 28,
+    "imagePath": "/images/products/INST-000137.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores. Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000138",
+    "name": "Amplificador Combo Korg Azul",
+    "brand": "Korg",
+    "status": "rascunho",
+    "category": "Amplificadores",
+    "tags": [
+      "valvular",
+      "amplificador"
+    ],
+    "price": 0.0,
+    "stock": 12,
+    "imagePath": null,
+    "description": "Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000139",
+    "name": "Guitarra Acústica Cordoba Signature – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [],
+    "price": 221.9,
+    "stock": 36,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000140",
+    "name": "Guitarra Elétrica Ibanez",
+    "brand": "Ibanez",
+    "status": "arquivado",
+    "category": "Guitarras",
+    "tags": [
+      "iniciante",
+      "acústica"
+    ],
+    "price": 254.49,
+    "stock": 18,
+    "imagePath": "/images/products/INST-000140.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco. Afinação estável e acabamento cuidado."
+  },
+  {
+    "id": "INST-000141",
+    "name": "Pedal de Efeitos Fender Pro",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "efeitos"
+    ],
+    "price": 388.49,
+    "stock": 8,
+    "imagePath": null,
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000142",
+    "name": "Saxofone Alto Yamaha Plus",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": null,
+    "tags": [
+      "orquestra",
+      "escola"
+    ],
+    "price": 456.9,
+    "stock": 8,
+    "imagePath": "/images/products/INST-000142.jpg",
+    "description": "Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000143",
+    "name": "Cabeça de Amplificador Fender",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "áudio",
+      "valvular"
+    ],
+    "price": 249.9,
+    "stock": 18,
+    "imagePath": "/images/products/INST-000143.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000144",
+    "name": "Ukulele Soprano Yamaha",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "sopro"
+    ],
+    "price": 387.9,
+    "stock": 24,
+    "imagePath": "/images/products/INST-000144.jpg",
+    "description": "Afinação precisa e resposta rápida em todos os registos."
+  },
+  {
+    "id": "INST-000145",
+    "name": "Amplificador Combo Korg Mk II",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "valvular",
+      "ensaio"
+    ],
+    "price": 380.95,
+    "stock": 6,
+    "imagePath": "/images/products/INST-000145.jpg",
+    "description": "Robusto e fiável para ensaios e concertos. Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000146",
+    "name": "Conjunto de Cordas Ibanez",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "afinação",
+      "cordas"
+    ],
+    "price": 217.49,
+    "stock": 38,
+    "imagePath": "/images/products/INST-000146.jpg",
+    "description": "Ótima relação qualidade-preço. Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000147",
+    "name": "Afinador Digital Korg Player",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [],
+    "price": 254.5,
+    "stock": 35,
+    "imagePath": "/images/products/INST-000147.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos. Ótima relação qualidade-preço."
+  },
+  {
+    "id": "INST-000148",
+    "name": "Gaita de Boca Pearl Plus",
+    "brand": "Pearl",
+    "status": "rascunho",
+    "category": "Instrumentos de Sopro",
+    "tags": [],
+    "price": 479.95,
+    "stock": 13,
+    "imagePath": "/images/products/INST-000148.jpg",
+    "description": "Afinação precisa e resposta rápida em todos os registos."
+  },
+  {
+    "id": "INST-000149",
+    "name": "Controlador MIDI Yamaha Pro",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "palco"
+    ],
+    "price": 260.99,
+    "stock": 38,
+    "imagePath": "/images/products/INST-000149.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000150",
+    "name": "Cajón Flamenco Pearl Studio",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "estúdio",
+      "pratos"
+    ],
+    "price": 39.95,
+    "stock": 35,
+    "imagePath": "/images/products/INST-000150.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000151",
+    "name": "Bolsa Acolchoada Korg Standard",
+    "brand": "Korg",
+    "status": "arquivado",
+    "category": null,
+    "tags": [
+      "acessório",
+      "cordas"
+    ],
+    "price": 306.99,
+    "stock": 8,
+    "imagePath": "/images/products/INST-000151.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos. Essencial para qualquer músico, em casa ou em tournée."
+  },
+  {
+    "id": "INST-000152",
+    "name": "Amplificador Combo Fender",
+    "brand": "Fender",
+    "status": "arquivado",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio",
+      "amplificador"
+    ],
+    "price": 403.5,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000152.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores. Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000153",
+    "name": "Cajón Flamenco Yamaha Pro",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "pratos"
+    ],
+    "price": 70.5,
+    "stock": 40,
+    "imagePath": "/images/products/INST-000153.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo. Ressonância cheia e ataque preciso em cada pancada."
+  },
+  {
+    "id": "INST-000154",
+    "name": "Pedal de Efeitos Ibanez",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "transporte",
+      "efeitos"
+    ],
+    "price": 282.99,
+    "stock": 20,
+    "imagePath": "/images/products/INST-000154.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000155",
+    "name": "Baixo Elétrico Epiphone Ultra",
+    "brand": "Epiphone",
+    "status": "arquivado",
+    "category": "Baixos",
+    "tags": [
+      "elétrico"
+    ],
+    "price": 324.99,
+    "stock": 7,
+    "imagePath": "/images/products/INST-000155.jpg",
+    "description": "Graves profundos e definidos, com escala confortável."
+  },
+  {
+    "id": "INST-000156",
+    "name": "Guitarra Elétrica Fender Mk II",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "cordas"
+    ],
+    "price": 389.99,
+    "stock": 31,
+    "imagePath": "/images/products/INST-000156.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas. Afinação estável e acabamento cuidado."
+  },
+  {
+    "id": "INST-000157",
+    "name": "Flauta Transversal Yamaha Plus",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "escola",
+      "sopro"
+    ],
+    "price": 164.5,
+    "stock": 48,
+    "imagePath": "/images/products/INST-000157.jpg",
+    "description": "Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000158",
+    "name": "Piano Digital Korg Junior",
+    "brand": "Korg",
+    "status": "rascunho",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "midi"
+    ],
+    "price": 294.99,
+    "stock": 9,
+    "imagePath": "/images/products/INST-000158.jpg",
+    "description": "Design compacto, fácil de transportar. Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000159",
+    "name": "Clarinete Pearl Ultra",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "orquestra",
+      "metal"
+    ],
+    "price": 202.5,
+    "stock": 40,
+    "imagePath": "/images/products/INST-000159.jpg",
+    "description": "Afinação precisa e resposta rápida em todos os registos. Acabamento brilhante e mecanismo suave."
+  },
+  {
+    "id": "INST-000160",
+    "name": "Piano Digital Yamaha Junior",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "palco",
+      "piano"
+    ],
+    "price": 208.5,
+    "stock": 22,
+    "imagePath": "/images/products/INST-000160.jpg",
+    "description": "Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000161",
+    "name": "Capotraste Fender Plus",
+    "brand": "Fender",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "efeitos"
+    ],
+    "price": 380.99,
+    "stock": 18,
+    "imagePath": "/images/products/INST-000161.jpg",
+    "description": "Materiais duráveis e compatível com a maioria dos instrumentos."
+  },
+  {
+    "id": "INST-000162",
+    "name": "Pratos Crash Roland Player",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": null,
+    "tags": [
+      "percussão"
+    ],
+    "price": 421.99,
+    "stock": 0,
+    "imagePath": "/images/products/INST-000162.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000163",
+    "name": "Amplificador Combo Roland",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "valvular",
+      "áudio"
+    ],
+    "price": 417.99,
+    "stock": 11,
+    "imagePath": "/images/products/INST-000163.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores. Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000164",
+    "name": "Amplificador de Baixo Roland",
+    "brand": "Roland",
+    "status": "arquivado",
+    "category": "Amplificadores",
+    "tags": [
+      "amplificador",
+      "ensaio"
+    ],
+    "price": 55.9,
+    "stock": 41,
+    "imagePath": "/images/products/INST-000164.jpg",
+    "description": "Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000165",
+    "name": "Cabeça de Amplificador Yamaha",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio",
+      "amplificador"
+    ],
+    "price": 381.95,
+    "stock": 9999,
+    "imagePath": "/images/products/INST-000165.jpg",
+    "description": "Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000166",
+    "name": "Amplificador Combo Roland",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "áudio",
+      "valvular"
+    ],
+    "price": 392.95,
+    "stock": 41,
+    "imagePath": "/images/products/INST-000166.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000167",
+    "name": "Controlador MIDI Korg Essential – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Korg",
+    "status": "arquivado",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "digital"
+    ],
+    "price": 22.99,
+    "stock": 0,
+    "imagePath": null,
+    "description": null
+  },
+  {
+    "id": "INST-000168",
+    "name": "Guitarra Semi-Acústica Pro",
+    "brand": "Epiphone",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "elétrica"
+    ],
+    "price": 169.9,
+    "stock": 35,
+    "imagePath": "/images/products/INST-000168.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco. Afinação estável e acabamento cuidado."
+  },
+  {
+    "id": "INST-000169",
+    "name": "Guitarra Acústica Yamaha",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Guitarras",
+    "tags": [
+      "elétrica"
+    ],
+    "price": 296.99,
+    "stock": 35,
+    "imagePath": "/images/products/INST-000169.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000170",
+    "name": "Correia de Guitarra Ibanez",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "transporte",
+      "acessório"
+    ],
+    "price": 387.95,
+    "stock": 18,
+    "imagePath": "/images/products/INST-000170.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000171",
+    "name": "Cajón Flamenco Roland Series 2",
+    "brand": "Roland",
+    "status": "ativo",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "percussão"
+    ],
+    "price": 152.99,
+    "stock": 10,
+    "imagePath": "/images/products/INST-000171.jpg",
+    "description": "Excelente para ensaios, aulas e atuações ao vivo."
+  },
+  {
+    "id": "INST-000172",
+    "name": "Baixo Acústico Epiphone Classic – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Epiphone",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [],
+    "price": 353.99,
+    "stock": 37,
+    "imagePath": "/images/products/INST-000172.jpg",
+    "description": "Corpo leve e equilibrado para sessões longas. Eletrónica ativa com timbre versátil para vários estilos."
+  },
+  {
+    "id": "INST-000173",
+    "name": "Amplificador Combo Korg Branco",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Amplificadores",
+    "tags": [
+      "ensaio",
+      "valvular"
+    ],
+    "price": 261.99,
+    "stock": 34,
+    "imagePath": null,
+    "description": "Som limpo e potente com distorção quente. Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000174",
+    "name": "Amplificador de Baixo Fender",
+    "brand": "Fender",
+    "status": "arquivado",
+    "category": "Amplificadores",
+    "tags": [
+      "amplificador"
+    ],
+    "price": 147.99,
+    "stock": 40,
+    "imagePath": "/images/products/INST-000174.jpg",
+    "description": "Robusto e fiável para ensaios e concertos. Som limpo e potente com distorção quente."
+  },
+  {
+    "id": "INST-000175",
+    "name": "Ukulele Soprano Pearl Junior",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "sopro",
+      "escola"
+    ],
+    "price": 434.49,
+    "stock": 21,
+    "imagePath": "/images/products/INST-000175.jpg",
+    "description": "Afinação precisa e resposta rápida em todos os registos. Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000176",
+    "name": "Piano Digital Korg Mk II",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "piano"
+    ],
+    "price": 425.49,
+    "stock": 43,
+    "imagePath": "/images/products/INST-000176.jpg",
+    "description": "Design compacto, fácil de transportar. Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000177",
+    "name": "Baixo Elétrico Ibanez Plus – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "graves"
+    ],
+    "price": 282.9,
+    "stock": 44,
+    "imagePath": "/images/products/INST-000177.jpg",
+    "description": "Eletrónica ativa com timbre versátil para vários estilos. Inclui garantia de dois anos, manual em português e envio gratuito para Portugal continental. Testado e afinado pela nossa equipa antes de sair do armazém, com verificação de todos os componentes e embalagem reforçada para proteger o instrumento durante o transporte. Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000178",
+    "name": "Sintetizador Korg Plus",
+    "brand": "Korg",
+    "status": "ativo",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "piano"
+    ],
+    "price": 394.99,
+    "stock": 4,
+    "imagePath": "/images/products/INST-000178.jpg",
+    "description": "Ligação USB e MIDI para gravar em casa ou em estúdio."
+  },
+  {
+    "id": "INST-000179",
+    "name": "Flauta Transversal Pearl Ultra",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "orquestra"
+    ],
+    "price": 374.9,
+    "stock": 21,
+    "imagePath": "/images/products/INST-000179.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000180",
+    "name": "Ukulele Soprano Pearl Mk II",
+    "brand": "Pearl",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal",
+      "orquestra"
+    ],
+    "price": 241.99,
+    "stock": 46,
+    "imagePath": "/images/products/INST-000180.jpg",
+    "description": "Indicado para escolas de música e bandas filarmónicas."
+  },
+  {
+    "id": "INST-000181",
+    "name": "Amplificador Combo Yamaha Pro",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Amplificadores",
+    "tags": [
+      "áudio",
+      "ensaio",
+      "valvular",
+      "amplificador",
+      "estúdio",
+      "profissional",
+      "edição limitada"
+    ],
+    "price": 461.49,
+    "stock": 25,
+    "imagePath": "/images/products/INST-000181.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores."
+  },
+  {
+    "id": "INST-000182",
+    "name": "Guitarra Clássica Epiphone Pro",
+    "brand": "Epiphone",
+    "status": "rascunho",
+    "category": null,
+    "tags": [
+      "guitarra"
+    ],
+    "price": 212.49,
+    "stock": 9999,
+    "imagePath": "/images/products/INST-000182.jpg",
+    "description": "Afinação estável e acabamento cuidado. Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000183",
+    "name": "Bateria Acústica Roland Ultra – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Roland",
+    "status": "rascunho",
+    "category": "Bateria e Percussão",
+    "tags": [
+      "estúdio",
+      "bateria",
+      "pratos",
+      "percussão",
+      "preto",
+      "portátil",
+      "madeira"
+    ],
+    "price": 14.99,
+    "stock": 50,
+    "imagePath": "/images/products/INST-000183.jpg",
+    "description": "Ressonância cheia e ataque preciso em cada pancada. Ferragens robustas e montagem simples."
+  },
+  {
+    "id": "INST-000184",
+    "name": "Capotraste Ibanez Pro",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Acessórios",
+    "tags": [
+      "acessório",
+      "afinação",
+      "cordas",
+      "transporte",
+      "edição limitada",
+      "estúdio",
+      "oferta de envio"
+    ],
+    "price": 338.49,
+    "stock": 2,
+    "imagePath": "/images/products/INST-000184.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000185",
+    "name": "Guitarra Elétrica Cordoba",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "acústica"
+    ],
+    "price": 189.49,
+    "stock": 19,
+    "imagePath": "/images/products/INST-000185.jpg",
+    "description": "Timbre equilibrado, ideal para estudo, ensaio e palco."
+  },
+  {
+    "id": "INST-000186",
+    "name": "Amplificador Combo Korg Pro",
+    "brand": "Korg",
+    "status": "arquivado",
+    "category": "Amplificadores",
+    "tags": [],
+    "price": 311.49,
+    "stock": 30,
+    "imagePath": "/images/products/INST-000186.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores. Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000187",
+    "name": "Saxofone Alto Yamaha Classic – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "sopro",
+      "escola"
+    ],
+    "price": 458.9,
+    "stock": 19,
+    "imagePath": null,
+    "description": "Indicado para escolas de música e bandas filarmónicas. Afinação precisa e resposta rápida em todos os registos."
+  },
+  {
+    "id": "INST-000188",
+    "name": "Ukulele Soprano Yamaha Preto",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal"
+    ],
+    "price": 336.95,
+    "stock": 10,
+    "imagePath": "/images/products/INST-000188.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000189",
+    "name": "Amplificador Combo Fender Azul",
+    "brand": "Fender",
+    "status": "arquivado",
+    "category": "Amplificadores",
+    "tags": [
+      "valvular",
+      "amplificador",
+      "ensaio",
+      "áudio",
+      "estúdio",
+      "preto",
+      "principiante"
+    ],
+    "price": 331.49,
+    "stock": 38,
+    "imagePath": "/images/products/INST-000189.jpg",
+    "description": "Entradas auxiliares e saída para auscultadores. Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000190",
+    "name": "Guitarra Clássica Cordoba Pro",
+    "brand": "Cordoba",
+    "status": "arquivado",
+    "category": "Guitarras",
+    "tags": [
+      "cordas"
+    ],
+    "price": 284.9,
+    "stock": 31,
+    "imagePath": "/images/products/INST-000190.jpg",
+    "description": null
+  },
+  {
+    "id": "INST-000191",
+    "name": "Amplificador de Baixo Fender",
+    "brand": "Fender",
+    "status": "rascunho",
+    "category": "Amplificadores",
+    "tags": [
+      "amplificador"
+    ],
+    "price": 487.99,
+    "stock": 7,
+    "imagePath": "/images/products/INST-000191.jpg",
+    "description": "Robusto e fiável para ensaios e concertos."
+  },
+  {
+    "id": "INST-000192",
+    "name": "Piano Digital Yamaha Deluxe",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Teclados e Pianos",
+    "tags": [
+      "digital",
+      "teclado"
+    ],
+    "price": 115.95,
+    "stock": 21,
+    "imagePath": "/images/products/INST-000192.jpg",
+    "description": "Ligação USB e MIDI para gravar em casa ou em estúdio. Teclas com resposta dinâmica e sons realistas."
+  },
+  {
+    "id": "INST-000193",
+    "name": "Baixo 5 Cordas Epiphone",
+    "brand": "Epiphone",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "elétrico",
+      "graves"
+    ],
+    "price": 53.95,
+    "stock": 12,
+    "imagePath": "/images/products/INST-000193.jpg",
+    "description": "Corpo leve e equilibrado para sessões longas."
+  },
+  {
+    "id": "INST-000194",
+    "name": "Saxofone Alto Cordoba Player – edição completa com acessórios incluídos, estojo rígido e garantia alargada de 3 anos",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "metal"
+    ],
+    "price": 349.5,
+    "stock": 21,
+    "imagePath": null,
+    "description": "Indicado para escolas de música e bandas filarmónicas. Acabamento brilhante e mecanismo suave."
+  },
+  {
+    "id": "INST-000195",
+    "name": "Clarinete Cordoba Deluxe",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "orquestra",
+      "sopro"
+    ],
+    "price": 493.5,
+    "stock": 14,
+    "imagePath": "/images/products/INST-000195.jpg",
+    "description": "Afinação precisa e resposta rápida em todos os registos."
+  },
+  {
+    "id": "INST-000196",
+    "name": "Guitarra Clássica Ibanez Plus",
+    "brand": "Ibanez",
+    "status": "ativo",
+    "category": "Guitarras",
+    "tags": [
+      "cordas"
+    ],
+    "price": 423.49,
+    "stock": 3,
+    "imagePath": "/images/products/INST-000196.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000197",
+    "name": "Flauta Transversal Cordoba Pro",
+    "brand": "Cordoba",
+    "status": "ativo",
+    "category": "Instrumentos de Sopro",
+    "tags": [
+      "escola"
+    ],
+    "price": 212.95,
+    "stock": 9,
+    "imagePath": "/images/products/INST-000197.jpg",
+    "description": "Indicado para escolas de música e bandas filarmónicas. Afinação precisa e resposta rápida em todos os registos."
+  },
+  {
+    "id": "INST-000198",
+    "name": "Guitarra Acústica Yamaha Pro",
+    "brand": "Yamaha",
+    "status": "arquivado",
+    "category": "Guitarras",
+    "tags": [
+      "cordas"
+    ],
+    "price": 72.99,
+    "stock": 9,
+    "imagePath": "/images/products/INST-000198.jpg",
+    "description": "Madeira selecionada e braço confortável para tocar durante horas."
+  },
+  {
+    "id": "INST-000199",
+    "name": "Baixo Acústico Yamaha",
+    "brand": "Yamaha",
+    "status": "ativo",
+    "category": "Baixos",
+    "tags": [
+      "graves"
+    ],
+    "price": 479.99,
+    "stock": 10,
+    "imagePath": null,
+    "description": "Graves profundos e definidos, com escala confortável."
+  },
+  {
+    "id": "INST-000200",
+    "name": "Baixo Elétrico Yamaha Pro",
+    "brand": "Yamaha",
+    "status": "rascunho",
+    "category": "Baixos",
+    "tags": [
+      "baixo"
+    ],
+    "price": 492.99,
+    "stock": 9,
+    "imagePath": null,
+    "description": "Corpo leve e equilibrado para sessões longas."
+  }
+]

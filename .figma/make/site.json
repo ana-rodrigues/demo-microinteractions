@@ -1,0 +1,10 @@
+{
+  "description": "Explore três layouts de gestão de catálogo para identificar produtos com informação em falta e comparar rapidamente stock e detalhes em lojas de e-commerce.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

@@ -1,5 +1,15 @@
-import { useCallback, useMemo, useRef, useState } from "react";
-import { Home, Tag, Menu, X, SearchX, ChevronLeft, ChevronRight } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  Home,
+  Tag,
+  Menu,
+  X,
+  SearchX,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
 import {
   CATALOG_PRODUCTS,
   getProductAlerts,
@@ -22,21 +32,15 @@ import { cn } from "@/lib/utils";
 
 type NavItem = "home" | "products";
 
-// Números de página com reticências: 1 … 4 5 6 … 12
-function pageItems(current: number, total: number): (number | "…")[] {
-  const keep = new Set([1, total, current - 1, current, current + 1]);
-  const nums = [...keep].filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
-  const out: (number | "…")[] = [];
-  nums.forEach((n, i) => {
-    if (i > 0 && n - nums[i - 1] > 1) out.push("…");
-    out.push(n);
-  });
-  return out;
+// Janela deslizante de 3 páginas centrada na atual (anterior, atual, seguinte)
+function pageItems(current: number, total: number): number[] {
+  const size = Math.min(3, total);
+  const start = Math.min(Math.max(1, current - 1), total - size + 1);
+  return Array.from({ length: size }, (_, i) => start + i);
 }
 
 export default function App() {
   const [activeNav, setActiveNav] = useState<NavItem>("products");
-  // Paginação apenas visual nesta exploração (não fatia os dados)
   const [page, setPage] = useState(1);
   const pageSize = 25;
   const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
@@ -104,6 +108,15 @@ export default function App() {
   const currentPage = Math.min(page, totalPages);
   const rangeStart = filteredProducts.length === 0 ? 0 : (currentPage - 1) * pageSize + 1;
   const rangeEnd = Math.min(currentPage * pageSize, filteredProducts.length);
+  const pageProducts = useMemo(
+    () => filteredProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize),
+    [filteredProducts, currentPage],
+  );
+
+  // Novos filtros ou pesquisa voltam à primeira página
+  useEffect(() => {
+    setPage(1);
+  }, [filters, textQuery]);
   const isFiltered = filters.length > 0 || textQuery.trim().length > 0;
 
   // Resumo rápido de triagem inspirado na faixa superior do Shopify
@@ -511,7 +524,7 @@ export default function App() {
                     </div>
                   ) : (
                     <PatternExceptionBoard
-                      products={filteredProducts}
+                      products={pageProducts}
                       groupBy={groupBy}
                       selectedIds={selectedIds}
                       onToggleOne={toggleOne}
@@ -534,34 +547,38 @@ export default function App() {
                       variant="ghost"
                       size="icon"
                       className="h-7 w-7"
+                      aria-label="Primeira página"
+                      disabled={currentPage <= 1}
+                      onClick={() => setPage(1)}
+                    >
+                      <ChevronsLeft className="h-4 w-4" strokeWidth={1.5} />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7"
                       aria-label="Página anterior"
                       disabled={currentPage <= 1}
                       onClick={() => setPage(Math.max(1, currentPage - 1))}
                     >
                       <ChevronLeft className="h-4 w-4" strokeWidth={1.5} />
                     </Button>
-                    {pageItems(currentPage, totalPages).map((item, i) =>
-                      item === "…" ? (
-                        <span key={`gap-${i}`} className="w-5 text-center text-stone-400">
-                          …
-                        </span>
-                      ) : (
-                        <Button
-                          key={item}
-                          variant={item === currentPage ? "secondary" : "ghost"}
-                          size="icon"
-                          className={cn(
-                            "h-7 min-w-7 w-auto px-1.5 text-xs tabular-nums",
-                            item === currentPage && "text-stone-950",
-                          )}
-                          aria-label={`Página ${item}`}
-                          aria-current={item === currentPage ? "page" : undefined}
-                          onClick={() => setPage(item)}
-                        >
-                          {item}
-                        </Button>
-                      ),
-                    )}
+                    {pageItems(currentPage, totalPages).map((item) => (
+                      <Button
+                        key={item}
+                        variant={item === currentPage ? "secondary" : "ghost"}
+                        size="icon"
+                        className={cn(
+                          "h-7 min-w-7 w-auto px-1.5 text-xs tabular-nums",
+                          item === currentPage && "text-stone-950",
+                        )}
+                        aria-label={`Página ${item}`}
+                        aria-current={item === currentPage ? "page" : undefined}
+                        onClick={() => setPage(item)}
+                      >
+                        {item}
+                      </Button>
+                    ))}
                     <Button
                       variant="ghost"
                       size="icon"
@@ -571,6 +588,16 @@ export default function App() {
                       onClick={() => setPage(Math.min(totalPages, currentPage + 1))}
                     >
                       <ChevronRight className="h-4 w-4" strokeWidth={1.5} />
+                    </Button>
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-7 w-7"
+                      aria-label="Última página"
+                      disabled={currentPage >= totalPages}
+                      onClick={() => setPage(totalPages)}
+                    >
+                      <ChevronsRight className="h-4 w-4" strokeWidth={1.5} />
                     </Button>
                   </nav>
                 </div>

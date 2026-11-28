@@ -321,7 +321,7 @@ function ProductRow({
         TABLE_GRID_CLASS,
         "cursor-pointer select-none bg-white transition-colors hover:bg-stone-900/[0.025]",
         compact ? "py-1.5" : "py-2",
-        isSelected && "bg-stone-900/[0.055] hover:bg-stone-900/[0.08]",
+        isSelected && "bg-[#5e6ad2]/[0.07] hover:bg-[#5e6ad2]/[0.1]",
       )}
     >
       {/* Checkbox */}

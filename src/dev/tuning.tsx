@@ -4,7 +4,7 @@ import "dialkit/styles.css";
 import { SimulationMenu } from "./SimulationMenu";
 
 /**
- * Painel de controlo da micro-interação (DialKit). Só aparece com ⌘ + . (ou Ctrl + .). A tecla Option abre o menu de simulação (falha da API, movimento reduzido).
+ * Painel de controlo da micro-interação (DialKit). Só aparece com Ctrl + . A tecla Option abre o menu de simulação (falha da API, movimento reduzido).
  *
  * Só os parâmetros principais. Os valores por omissão são exatamente os que o CSS e o
  * componente já usam; enquanto um controlo estiver no valor por omissão não escreve nada
@@ -142,11 +142,11 @@ export function TuningProvider({ children }: { children: ReactNode }) {
 
   const speed = v.animação.velocidade;
 
-  // ---- Visibilidade: ⌘ + . (ou Ctrl + .) mostra / esconde o painel ----
+  // ---- Visibilidade: Ctrl + . mostra / esconde o painel (⌘ colide com atalhos do Figma) ----
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === ".") {
+      if (e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey && e.code === "Period") {
         e.preventDefault();
         setVisible((s) => !s);
       }

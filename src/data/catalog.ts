@@ -4,6 +4,7 @@ export type ProductStatus = "Ativo" | "Rascunho" | "Inativo";
 
 export type ProductAlertType =
   | "out_of_stock"
+  | "low_stock"
   | "missing_image"
   | "missing_description"
   | "missing_category"
@@ -75,6 +76,15 @@ export function getProductAlerts(product: ProductEntry): ProductAlert[] {
     });
   }
 
+  if (isLowStock(product)) {
+    alerts.push({
+      type: "low_stock",
+      label: "Baixo stock",
+      shortLabel: "Baixo stock",
+      severity: "warning",
+    });
+  }
+
   if (!product.hasImage) {
     alerts.push({
       type: "missing_image",
@@ -142,4 +152,10 @@ export function getCompletenessScore(product: ProductEntry): {
     filled: checks.filter(Boolean).length,
     total: checks.length,
   };
+}
+
+// Ficha incompleta: falta pelo menos um dos campos de conteúdo (imagem, descrição, categoria, marca, tags)
+export function isIncompleteListing(product: ProductEntry): boolean {
+  const { filled, total } = getCompletenessScore(product);
+  return filled < total;
 }

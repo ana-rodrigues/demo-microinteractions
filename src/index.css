@@ -78,3 +78,36 @@
     -webkit-tap-highlight-color: transparent;
   }
 }
+
+/* Popover das tags: cresce a partir do chip "+x" (origem no canto superior esquerdo).
+   Entrada com mola subtil (linear() com ~4% de overshoot); saída mais rápida, sem mola. */
+@layer components {
+  .tags-popover {
+    transform-origin: top left;
+    opacity: 0;
+    transform: translateY(-4px) scale(0.96);
+    /* Contorno de 0.5px + sombras em camadas em vez de border de 1px */
+    box-shadow:
+      0 0 0 0.5px oklch(0.22 0.012 75 / 0.14),
+      0 1px 2px oklch(0.22 0.012 75 / 0.06),
+      0 4px 12px oklch(0.22 0.012 75 / 0.08),
+      0 12px 28px oklch(0.22 0.012 75 / 0.1);
+    transition:
+      opacity 100ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 100ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .tags-popover[data-open="true"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    transition:
+      opacity 140ms cubic-bezier(0.23, 1, 0.32, 1),
+      transform 380ms linear(0, 0.2 4%, 0.58 10%, 0.88 17%, 1.025 25%, 1.04 31%, 1.02 40%, 0.996 52%, 1 70%, 1);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tags-popover,
+    .tags-popover[data-open="true"] {
+      transform: none;
+      transition: opacity 140ms ease;
+    }
+  }
+}

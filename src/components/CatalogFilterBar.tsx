@@ -20,9 +20,8 @@ import {
 } from "lucide-react";
 import { ProductEntry } from "@/data/catalog";
 import {
-  FILTER_FIELDS,
+  MENU_FILTER_FIELDS,
   FilterFieldId,
-  FilterMatchMode,
   FilterOperator,
   FilterRule,
   GROUP_BY_OPTIONS,
@@ -37,7 +36,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const FIELD_ICONS: Record<FilterFieldId, typeof AlertTriangle> = {
-  alert: AlertTriangle,
+  attention: AlertTriangle,
+  listing: AlertTriangle,
   status: CircleDot,
   stock: Boxes,
   category: FolderOpen,
@@ -53,8 +53,6 @@ interface CatalogFilterBarProps {
   textQuery: string;
   onChangeTextQuery: (query: string) => void;
   filters: FilterRule[];
-  matchMode: FilterMatchMode;
-  onChangeMatchMode: (mode: FilterMatchMode) => void;
   onAddOrUpdateRule: (rule: FilterRule) => void;
   onRemoveRule: (ruleId: string) => void;
   onClearFilters: () => void;
@@ -68,8 +66,6 @@ export function CatalogFilterBar({
   textQuery,
   onChangeTextQuery,
   filters,
-  matchMode,
-  onChangeMatchMode,
   onAddOrUpdateRule,
   onRemoveRule,
   onClearFilters,
@@ -283,8 +279,8 @@ export function CatalogFilterBar({
   // Pesquisa global de critérios e valores no nível raiz do menu "+ Filtrar"
   const normalizedQuery = searchQuery.trim().toLowerCase();
   const matchingFields = useMemo(() => {
-    if (!normalizedQuery) return FILTER_FIELDS;
-    return FILTER_FIELDS.filter((f) => f.label.toLowerCase().includes(normalizedQuery));
+    if (!normalizedQuery) return MENU_FILTER_FIELDS;
+    return MENU_FILTER_FIELDS.filter((f) => f.label.toLowerCase().includes(normalizedQuery));
   }, [normalizedQuery]);
 
   const matchingDirectOptions = useMemo(() => {
@@ -296,7 +292,7 @@ export function CatalogFilterBar({
       label: string;
       count: number;
     }[] = [];
-    for (const field of FILTER_FIELDS) {
+    for (const field of MENU_FILTER_FIELDS) {
       for (const opt of field.options) {
         const combined = `${field.label} ${opt.label}`.toLowerCase();
         if (combined.includes(normalizedQuery)) {
@@ -339,7 +335,7 @@ export function CatalogFilterBar({
       {/* Esquerda: Pesquisa rápida + pills de filtros estilo Linear/Notion */}
       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
         {/* Campo de pesquisa rápida com borda leve consistente com os restantes controlos */}
-        <div className="flex h-8 w-full items-center gap-1.5 rounded-[6px] border border-zinc-200/95 bg-white pl-2 pr-2.5 shadow-2xs transition-colors hover:border-zinc-300 focus-within:border-[#5e6ad2] focus-within:ring-2 focus-within:ring-[#5e6ad2]/20 sm:h-7 sm:w-56">
+        <div className="flex h-8 w-full items-center gap-1.5 rounded-[6px] border border-zinc-200/95 bg-white pl-2 pr-2.5 shadow-2xs transition-colors hover:border-zinc-300 focus-within:border-[#5e6ad2] focus-within:ring-2 focus-within:ring-[#5e6ad2]/20 sm:h-7 sm:w-44">
           <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" strokeWidth={1.75} />
           <input
             type="text"
@@ -362,183 +358,6 @@ export function CatalogFilterBar({
         </div>
 
         <div className="mx-0.5 hidden sm:block h-3.5 w-px bg-zinc-200/90" />
-
-        {filters.length > 1 && (
-          <button
-            type="button"
-            onClick={() => onChangeMatchMode(matchMode === "all" ? "any" : "all")}
-            title="Alternar correspondência entre todos os filtros (E) ou qualquer filtro (OU)"
-            className="inline-flex h-7 items-center gap-1 rounded-[6px] border border-dashed border-zinc-300 bg-white pl-2.5 pr-2 text-[11px] font-medium text-zinc-600 transition-colors hover:border-zinc-400 hover:bg-zinc-50 hover:text-zinc-900 cursor-pointer"
-          >
-            <span>{matchMode === "all" ? "Todos" : "Qualquer"}</span>
-            <ChevronDown className="h-3 w-3 text-zinc-400" strokeWidth={1.75} />
-          </button>
-        )}
-
-        {/* Pills de filtros ativos (estilo Linear / Notion) */}
-        {filters.map((rule) => {
-          const fieldDef = getFilterFieldDef(rule.field);
-          const Icon = FIELD_ICONS[rule.field];
-          const isEditingThis = editingRuleId === rule.id;
-          const normEditQuery = editSearchQuery.trim().toLowerCase();
-          const ruleOptions = normEditQuery
-            ? fieldDef.options.filter((o) => o.label.toLowerCase().includes(normEditQuery))
-            : fieldDef.options;
-
-          return (
-            <div
-              key={rule.id}
-              ref={isEditingThis ? editMenuRef : undefined}
-              className="relative inline-flex max-w-full"
-            >
-              <div
-                className={cn(
-                  "inline-flex h-7 max-w-full items-stretch overflow-hidden rounded-[6px] border bg-white text-xs transition-colors",
-                  isEditingThis
-                    ? "border-[#5e6ad2] ring-2 ring-[#5e6ad2]/20"
-                    : "border-transparent shadow-control",
-                )}
-              >
-                {/* Critério (clicável para editar valores da pill) */}
-                <button
-                  type="button"
-                  onClick={(e) => handleOpenRuleEditor(rule.id, e.currentTarget)}
-                  className="inline-flex items-center gap-1.5 border-r border-zinc-200/80 bg-zinc-50/75 pl-2 pr-2.5 font-medium text-zinc-700 transition-colors hover:bg-zinc-100/90 hover:text-zinc-950 cursor-pointer"
-                >
-                  <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-500" strokeWidth={1.75} />
-                  <span>{fieldDef.label}</span>
-                </button>
-
-                {/* Operador clicável (é / não é) */}
-                <button
-                  type="button"
-                  onClick={() => handleToggleRuleOperator(rule)}
-                  title="Clique para inverter operador (é / não é)"
-                  className={cn(
-                    "inline-flex items-center border-r border-zinc-200/80 px-1.5 text-[11px] transition-colors cursor-pointer",
-                    rule.operator === "is_not"
-                      ? "bg-amber-500/[0.08] font-medium text-amber-800 hover:bg-amber-500/[0.14]"
-                      : "text-zinc-500 hover:bg-zinc-100/80 hover:text-zinc-900",
-                  )}
-                >
-                  {getOperatorLabel(rule.operator, rule.values.length)}
-                </button>
-
-                {/* Valor(es) clicável para editar seleção */}
-                <button
-                  type="button"
-                  onClick={(e) => handleOpenRuleEditor(rule.id, e.currentTarget)}
-                  className="inline-flex max-w-[100px] items-center gap-1 px-2 font-medium text-zinc-900 transition-colors hover:bg-zinc-100/80 cursor-pointer sm:max-w-[200px]"
-                >
-                  <span className="truncate">{formatFilterRuleValues(rule)}</span>
-                </button>
-
-                {/* Remover filtro facilmente com 1 clique */}
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (editingRuleId === rule.id) setEditingRuleId(null);
-                    onRemoveRule(rule.id);
-                  }}
-                  aria-label={`Remover filtro ${fieldDef.label}`}
-                  title="Remover filtro"
-                  className="inline-flex items-center justify-center border-l border-zinc-200/80 px-1.5 text-zinc-400 transition-colors hover:bg-zinc-100/80 hover:text-zinc-700 cursor-pointer"
-                >
-                  <X className="h-3 w-3" strokeWidth={1.75} />
-                </button>
-              </div>
-
-              {/* Popover de edição rápida de valores da pill ativa */}
-              {isEditingThis && (
-                <div
-                  role="dialog"
-                  aria-label={`Editar filtro ${fieldDef.label}`}
-                  className={cn(
-                    "absolute top-full mt-1.5 z-[100] w-60 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[10px] border border-transparent bg-white shadow-popover",
-                    editAlignRight ? "right-0" : "left-0",
-                  )}
-                >
-                  <div className="flex items-center justify-between gap-2 border-b border-zinc-100 bg-zinc-50/60 px-2.5 py-1.5">
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-800">
-                      <Icon className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.75} />
-                      {fieldDef.label}
-                    </span>
-                    <div className="inline-flex rounded-lg border border-zinc-200/90 bg-white p-0.5 text-[11px]">
-                      <button
-                        type="button"
-                        onClick={() => onAddOrUpdateRule({ ...rule, operator: "is" })}
-                        className={cn(
-                          "rounded-[5px] px-1.5 py-0.5 transition-colors cursor-pointer",
-                          rule.operator === "is"
-                            ? "bg-zinc-900 font-medium text-zinc-50"
-                            : "text-zinc-500 hover:text-zinc-900",
-                        )}
-                      >
-                        é
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onAddOrUpdateRule({ ...rule, operator: "is_not" })}
-                        className={cn(
-                          "rounded-[5px] px-1.5 py-0.5 transition-colors cursor-pointer",
-                          rule.operator === "is_not"
-                            ? "bg-zinc-900 font-medium text-zinc-50"
-                            : "text-zinc-500 hover:text-zinc-900",
-                        )}
-                      >
-                        não é
-                      </button>
-                    </div>
-                  </div>
-
-                  {fieldDef.options.length > 4 && (
-                    <div className="flex items-center gap-2 border-b border-zinc-100 px-2.5 py-1.5">
-                      <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" strokeWidth={1.75} />
-                      <input
-                        ref={editSearchInputRef}
-                        type="text"
-                        value={editSearchQuery}
-                        onChange={(e) => setEditSearchQuery(e.target.value)}
-                        placeholder={`Procurar em ${fieldDef.label.toLowerCase()}...`}
-                        className="w-full bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
-                      />
-                    </div>
-                  )}
-
-                  <div className="max-h-60 overflow-y-auto overscroll-contain p-1">
-                    {ruleOptions.map((opt) => {
-                      const checked = rule.values.includes(opt.value);
-                      const count = countProductsForOption(allProducts, rule.field, opt.value);
-                      return (
-                        <button
-                          key={opt.value}
-                          type="button"
-                          onClick={() => handleToggleExistingRuleValue(rule, opt.value)}
-                          className="flex w-full items-center justify-between gap-2 rounded-[6px] px-2 py-1.5 text-left text-xs text-zinc-800 transition-colors hover:bg-zinc-900/[0.045] cursor-pointer"
-                        >
-                          <span className="flex items-center gap-2 min-w-0">
-                            <span
-                              className={cn(
-                                "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-colors",
-                                checked
-                                  ? "border-[#5e6ad2] bg-[#5e6ad2] text-white"
-                                  : "border-zinc-300/90 bg-white",
-                              )}
-                            >
-                              {checked && <Check className="h-2.5 w-2.5" strokeWidth={2.5} />}
-                            </span>
-                            <span className="truncate">{opt.label}</span>
-                          </span>
-                          <span className="text-[11px] tabular-nums text-zinc-400">{count}</span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-            </div>
-          );
-        })}
 
         {/* Botão "+ Filtrar" + menu em dois passos estilo Linear/Notion */}
         <div ref={addMenuRef} className="relative inline-flex">
@@ -784,6 +603,171 @@ export function CatalogFilterBar({
             </div>
           )}
         </div>
+
+        {/* Pills de filtros ativos (estilo Linear / Notion) */}
+        {filters.map((rule) => {
+          const fieldDef = getFilterFieldDef(rule.field);
+          const Icon = FIELD_ICONS[rule.field];
+          const isEditingThis = editingRuleId === rule.id;
+          const normEditQuery = editSearchQuery.trim().toLowerCase();
+          const ruleOptions = normEditQuery
+            ? fieldDef.options.filter((o) => o.label.toLowerCase().includes(normEditQuery))
+            : fieldDef.options;
+
+          return (
+            <div
+              key={rule.id}
+              ref={isEditingThis ? editMenuRef : undefined}
+              className="relative inline-flex max-w-full"
+            >
+              <div
+                className={cn(
+                  "inline-flex h-7 max-w-full items-stretch overflow-hidden rounded-[6px] border bg-white text-xs transition-colors",
+                  isEditingThis
+                    ? "border-[#5e6ad2] ring-2 ring-[#5e6ad2]/20"
+                    : "border-transparent shadow-control",
+                )}
+              >
+                {/* Critério (clicável para editar valores da pill) */}
+                <button
+                  type="button"
+                  onClick={(e) => handleOpenRuleEditor(rule.id, e.currentTarget)}
+                  className="inline-flex items-center gap-1.5 border-r border-zinc-200/80 bg-zinc-50/75 pl-2 pr-2.5 font-medium text-zinc-700 transition-colors hover:bg-zinc-100/90 hover:text-zinc-950 cursor-pointer"
+                >
+                  <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-500" strokeWidth={1.75} />
+                  <span>{fieldDef.label}</span>
+                </button>
+
+                {/* Operador clicável (é / não é) */}
+                <button
+                  type="button"
+                  onClick={() => handleToggleRuleOperator(rule)}
+                  title="Clique para inverter operador (é / não é)"
+                  className={cn(
+                    "inline-flex items-center border-r border-zinc-200/80 px-1.5 text-[11px] transition-colors cursor-pointer",
+                    rule.operator === "is_not"
+                      ? "bg-amber-500/[0.08] font-medium text-amber-800 hover:bg-amber-500/[0.14]"
+                      : "text-zinc-500 hover:bg-zinc-100/80 hover:text-zinc-900",
+                  )}
+                >
+                  {getOperatorLabel(rule.operator, rule.values.length)}
+                </button>
+
+                {/* Valor(es) clicável para editar seleção */}
+                <button
+                  type="button"
+                  onClick={(e) => handleOpenRuleEditor(rule.id, e.currentTarget)}
+                  className="inline-flex max-w-[100px] items-center gap-1 px-2 font-medium text-zinc-900 transition-colors hover:bg-zinc-100/80 cursor-pointer sm:max-w-[200px]"
+                >
+                  <span className="truncate">{formatFilterRuleValues(rule)}</span>
+                </button>
+
+                {/* Remover filtro facilmente com 1 clique */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (editingRuleId === rule.id) setEditingRuleId(null);
+                    onRemoveRule(rule.id);
+                  }}
+                  aria-label={`Remover filtro ${fieldDef.label}`}
+                  title="Remover filtro"
+                  className="inline-flex items-center justify-center border-l border-zinc-200/80 px-1.5 text-zinc-400 transition-colors hover:bg-zinc-100/80 hover:text-zinc-700 cursor-pointer"
+                >
+                  <X className="h-3 w-3" strokeWidth={1.75} />
+                </button>
+              </div>
+
+              {/* Popover de edição rápida de valores da pill ativa */}
+              {isEditingThis && (
+                <div
+                  role="dialog"
+                  aria-label={`Editar filtro ${fieldDef.label}`}
+                  className={cn(
+                    "absolute top-full mt-1.5 z-[100] w-60 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-[10px] border border-transparent bg-white shadow-popover",
+                    editAlignRight ? "right-0" : "left-0",
+                  )}
+                >
+                  <div className="flex items-center justify-between gap-2 border-b border-zinc-100 bg-zinc-50/60 px-2.5 py-1.5">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-800">
+                      <Icon className="h-3.5 w-3.5 text-zinc-500" strokeWidth={1.75} />
+                      {fieldDef.label}
+                    </span>
+                    <div className="inline-flex rounded-lg border border-zinc-200/90 bg-white p-0.5 text-[11px]">
+                      <button
+                        type="button"
+                        onClick={() => onAddOrUpdateRule({ ...rule, operator: "is" })}
+                        className={cn(
+                          "rounded-[5px] px-1.5 py-0.5 transition-colors cursor-pointer",
+                          rule.operator === "is"
+                            ? "bg-zinc-900 font-medium text-zinc-50"
+                            : "text-zinc-500 hover:text-zinc-900",
+                        )}
+                      >
+                        é
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onAddOrUpdateRule({ ...rule, operator: "is_not" })}
+                        className={cn(
+                          "rounded-[5px] px-1.5 py-0.5 transition-colors cursor-pointer",
+                          rule.operator === "is_not"
+                            ? "bg-zinc-900 font-medium text-zinc-50"
+                            : "text-zinc-500 hover:text-zinc-900",
+                        )}
+                      >
+                        não é
+                      </button>
+                    </div>
+                  </div>
+
+                  {fieldDef.options.length > 4 && (
+                    <div className="flex items-center gap-2 border-b border-zinc-100 px-2.5 py-1.5">
+                      <Search className="h-3.5 w-3.5 shrink-0 text-zinc-400" strokeWidth={1.75} />
+                      <input
+                        ref={editSearchInputRef}
+                        type="text"
+                        value={editSearchQuery}
+                        onChange={(e) => setEditSearchQuery(e.target.value)}
+                        placeholder={`Procurar em ${fieldDef.label.toLowerCase()}...`}
+                        className="w-full bg-transparent text-xs text-zinc-900 placeholder:text-zinc-400 focus:outline-none"
+                      />
+                    </div>
+                  )}
+
+                  <div className="max-h-60 overflow-y-auto overscroll-contain p-1">
+                    {ruleOptions.map((opt) => {
+                      const checked = rule.values.includes(opt.value);
+                      const count = countProductsForOption(allProducts, rule.field, opt.value);
+                      return (
+                        <button
+                          key={opt.value}
+                          type="button"
+                          onClick={() => handleToggleExistingRuleValue(rule, opt.value)}
+                          className="flex w-full items-center justify-between gap-2 rounded-[6px] px-2 py-1.5 text-left text-xs text-zinc-800 transition-colors hover:bg-zinc-900/[0.045] cursor-pointer"
+                        >
+                          <span className="flex items-center gap-2 min-w-0">
+                            <span
+                              className={cn(
+                                "flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-[4px] border transition-colors",
+                                checked
+                                  ? "border-[#5e6ad2] bg-[#5e6ad2] text-white"
+                                  : "border-zinc-300/90 bg-white",
+                              )}
+                            >
+                              {checked && <Check className="h-2.5 w-2.5" strokeWidth={2.5} />}
+                            </span>
+                            <span className="truncate">{opt.label}</span>
+                          </span>
+                          <span className="text-[11px] tabular-nums text-zinc-400">{count}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
 
         {/* Limpar todos os filtros de uma vez */}
         {hasAnyFilter && (

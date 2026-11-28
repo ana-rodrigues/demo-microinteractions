@@ -3,11 +3,13 @@ import {
   LOW_STOCK_THRESHOLD,
   ProductEntry,
   getProductAlerts,
+  isIncompleteListing,
   isLowStock,
 } from "@/data/catalog";
 
 export type FilterFieldId =
-  | "alert"
+  | "attention"
+  | "listing"
   | "status"
   | "stock"
   | "category"
@@ -19,6 +21,8 @@ export type FilterFieldId =
 
 export type FilterOperator = "is" | "is_not";
 export type FilterMatchMode = "all" | "any";
+// Várias regras combinam-se sempre pela condição mais restrita (todas)
+export const FILTER_MATCH_MODE: FilterMatchMode = "all";
 
 export interface FilterRule {
   id: string;
@@ -37,6 +41,8 @@ export interface FilterFieldDef {
   id: FilterFieldId;
   label: string;
   options: FilterOptionDef[];
+  /** Só disponível através de atalhos; não aparece no menu "Filtro" */
+  shortcutOnly?: boolean;
   matchesOption: (product: ProductEntry, value: string) => boolean;
 }
 
@@ -74,23 +80,30 @@ const DISTINCT_TAGS = Array.from(new Set(CATALOG_PRODUCTS.flatMap((p) => p.tags)
 
 export const FILTER_FIELDS: FilterFieldDef[] = [
   {
-    id: "alert",
-    label: "Alertas",
+    id: "attention",
+    label: "Atenção",
+    shortcutOnly: true,
+    options: [{ value: "needs_attention", label: "Requer atenção", tone: "warning" }],
+    // Sem stock, baixo stock ou ficha incompleta (qualquer um)
+    matchesOption: (product) =>
+      product.stock === 0 || isLowStock(product) || isIncompleteListing(product),
+  },
+  {
+    id: "listing",
+    label: "Alertas de ficha",
     options: [
-      { value: "any_alert", label: "Qualquer alerta", tone: "warning" },
-      { value: "out_of_stock", label: "Sem stock", tone: "critical" },
+      { value: "incomplete_listing", label: "Ficha incompleta", tone: "warning" },
       { value: "missing_image", label: "Sem imagem", tone: "warning" },
       { value: "missing_description", label: "Sem descrição", tone: "warning" },
       { value: "missing_category", label: "Sem categoria", tone: "warning" },
       { value: "missing_brand", label: "Sem marca", tone: "warning" },
       { value: "missing_tags", label: "Sem tags", tone: "neutral" },
-      { value: "no_alert", label: "Sem alertas", tone: "neutral" },
+      { value: "complete_listing", label: "Ficha completa", tone: "neutral" },
     ],
     matchesOption: (product, value) => {
-      const alerts = getProductAlerts(product);
-      if (value === "any_alert") return alerts.length > 0;
-      if (value === "no_alert") return alerts.length === 0;
-      return alerts.some((alert) => alert.type === value);
+      if (value === "incomplete_listing") return isIncompleteListing(product);
+      if (value === "complete_listing") return !isIncompleteListing(product);
+      return getProductAlerts(product).some((alert) => alert.type === value);
     },
   },
   {
@@ -184,6 +197,9 @@ export const FILTER_FIELDS: FilterFieldDef[] = [
   },
 ];
 
+// Campos disponíveis no menu "Filtro"
+export const MENU_FILTER_FIELDS = FILTER_FIELDS.filter((f) => !f.shortcutOnly);
+
 export function getFilterFieldDef(fieldId: FilterFieldId): FilterFieldDef {
   return FILTER_FIELDS.find((f) => f.id === fieldId) ?? FILTER_FIELDS[0];
 }
@@ -274,9 +290,9 @@ export const GROUP_BY_OPTIONS: GroupByOptionDef[] = [
   },
   {
     id: "alerts",
-    label: "Alertas",
-    shortLabel: "Alertas",
-    description: "Agrupa por ruptura e alertas de ficha (desacoplado de baixo stock)",
+    label: "Alertas de ficha",
+    shortLabel: "Alertas de ficha",
+    description: "Agrupa por Sem stock, Baixo stock, Ficha incompleta e Sem alertas",
   },
   {
     id: "stock",
@@ -345,18 +361,18 @@ export function groupCatalogProducts(
           items: products.filter((p) => p.stock === 0),
         },
         {
-          id: "alert-multiple-ficha",
-          title: "Múltiplos alertas de ficha",
-          subtitle: "2 ou mais atributos de catálogo em falta",
+          id: "alert-low-stock",
+          title: "Baixo stock",
+          subtitle: `1 a ${LOW_STOCK_THRESHOLD} unidades em armazém`,
           tone: "warning",
-          items: products.filter((p) => p.stock > 0 && getProductAlerts(p).length >= 2),
+          items: products.filter((p) => isLowStock(p)),
         },
         {
-          id: "alert-single-ficha",
-          title: "1 alerta de ficha",
-          subtitle: "1 atributo de catálogo em falta",
+          id: "alert-incomplete",
+          title: "Ficha incompleta",
+          subtitle: "Stock regular, mas faltam atributos de catálogo",
           tone: "dark",
-          items: products.filter((p) => p.stock > 0 && getProductAlerts(p).length === 1),
+          items: products.filter((p) => p.stock > LOW_STOCK_THRESHOLD && isIncompleteListing(p)),
         },
         {
           id: "alert-none",

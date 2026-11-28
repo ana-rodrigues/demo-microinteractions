@@ -1,9 +1,14 @@
 import { useMemo, useRef, useState } from "react";
 import { Home, Tag, Menu, X, SearchX } from "lucide-react";
-import { CATALOG_PRODUCTS, getProductAlerts, isLowStock } from "@/data/catalog";
+import {
+  CATALOG_PRODUCTS,
+  getProductAlerts,
+  isIncompleteListing,
+  isLowStock,
+} from "@/data/catalog";
 import {
   FilterFieldId,
-  FilterMatchMode,
+  FILTER_MATCH_MODE,
   FilterRule,
   GroupByField,
   applyCatalogFilters,
@@ -61,12 +66,11 @@ export default function App() {
   // Estado de filtros (estilo Linear/Notion) e agrupamento por critério
   const [textQuery, setTextQuery] = useState("");
   const [filters, setFilters] = useState<FilterRule[]>([]);
-  const [matchMode, setMatchMode] = useState<FilterMatchMode>("all");
   const [groupBy, setGroupBy] = useState<GroupByField>("none");
 
   const filteredProducts = useMemo(
-    () => applyCatalogFilters(CATALOG_PRODUCTS, filters, matchMode, textQuery),
-    [filters, matchMode, textQuery],
+    () => applyCatalogFilters(CATALOG_PRODUCTS, filters, FILTER_MATCH_MODE, textQuery),
+    [filters, textQuery],
   );
   const isFiltered = filters.length > 0 || textQuery.trim().length > 0;
 
@@ -75,8 +79,8 @@ export default function App() {
     const withAlerts = CATALOG_PRODUCTS.filter((p) => getProductAlerts(p).length > 0).length;
     const lowStock = CATALOG_PRODUCTS.filter((p) => isLowStock(p)).length;
     const outOfStock = CATALOG_PRODUCTS.filter((p) => p.stock === 0).length;
-    const noAlerts = CATALOG_PRODUCTS.filter((p) => getProductAlerts(p).length === 0).length;
-    return { withAlerts, lowStock, outOfStock, noAlerts };
+    const incomplete = CATALOG_PRODUCTS.filter((p) => isIncompleteListing(p)).length;
+    return { withAlerts, lowStock, outOfStock, incomplete };
   }, []);
 
   const addOrUpdateFilterRule = (rule: FilterRule) => {
@@ -338,16 +342,16 @@ export default function App() {
                   <div className="mb-4 grid grid-cols-2 divide-x divide-y lg:divide-y-0 divide-stone-200/80 overflow-hidden rounded-[10px] border border-stone-200/85 bg-white shadow-2xs lg:grid-cols-4">
                     <button
                       type="button"
-                      onClick={() => toggleQuickPreset("alert", ["any_alert"])}
+                      onClick={() => toggleQuickPreset("attention", ["needs_attention"])}
                       className={cn(
                         "flex h-[54px] min-w-0 flex-col items-start justify-center gap-0.5 bg-white px-3.5 py-2 text-left transition-colors hover:bg-stone-900/[0.025] cursor-pointer sm:px-4",
-                        isQuickPresetActive("alert", ["any_alert"]) &&
+                        isQuickPresetActive("attention", ["needs_attention"]) &&
                           "bg-stone-900/[0.05] hover:bg-stone-900/[0.07]",
                       )}
                     >
                       <span className="flex h-4.5 w-full items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-stone-500">Alertas</span>
-                        {isQuickPresetActive("alert", ["any_alert"]) && (
+                        <span className="text-xs font-medium text-stone-500">Requer atenção</span>
+                        {isQuickPresetActive("attention", ["needs_attention"]) && (
                           <span className="inline-flex h-4.5 items-center rounded-[4px] bg-stone-900/[0.08] px-1.5 text-[10px] font-medium leading-none text-stone-800">
                             Filtro ativo
                           </span>
@@ -413,24 +417,24 @@ export default function App() {
 
                     <button
                       type="button"
-                      onClick={() => toggleQuickPreset("alert", ["no_alert"])}
+                      onClick={() => toggleQuickPreset("listing", ["incomplete_listing"])}
                       className={cn(
                         "flex h-[54px] min-w-0 flex-col items-start justify-center gap-0.5 bg-white px-3.5 py-2 text-left transition-colors hover:bg-stone-900/[0.025] cursor-pointer sm:px-4",
-                        isQuickPresetActive("alert", ["no_alert"]) &&
-                          "bg-emerald-500/[0.05] hover:bg-emerald-500/[0.07]",
+                        isQuickPresetActive("listing", ["incomplete_listing"]) &&
+                          "bg-stone-900/[0.05] hover:bg-stone-900/[0.07]",
                       )}
                     >
                       <span className="flex h-4.5 w-full items-center justify-between gap-2">
-                        <span className="text-xs font-medium text-stone-500">Sem alertas</span>
-                        {isQuickPresetActive("alert", ["no_alert"]) && (
-                          <span className="inline-flex h-4.5 items-center rounded-[4px] bg-emerald-500/12 px-1.5 text-[10px] font-medium leading-none text-emerald-800">
+                        <span className="text-xs font-medium text-stone-500">Alertas de ficha</span>
+                        {isQuickPresetActive("listing", ["incomplete_listing"]) && (
+                          <span className="inline-flex h-4.5 items-center rounded-[4px] bg-stone-900/[0.08] px-1.5 text-[10px] font-medium leading-none text-stone-800">
                             Filtro ativo
                           </span>
                         )}
                       </span>
                       <span className="flex items-baseline gap-1.5 leading-none text-stone-900">
                         <span className="text-[13px] font-semibold tracking-[-0.01em] tabular-nums">
-                          {summaryMetrics.noAlerts}
+                          {summaryMetrics.incomplete}
                         </span>
                         <span className="text-xs">produtos</span>
                       </span>
@@ -443,8 +447,6 @@ export default function App() {
                     textQuery={textQuery}
                     onChangeTextQuery={setTextQuery}
                     filters={filters}
-                    matchMode={matchMode}
-                    onChangeMatchMode={setMatchMode}
                     onAddOrUpdateRule={addOrUpdateFilterRule}
                     onRemoveRule={removeFilterRule}
                     onClearFilters={clearFilters}
@@ -473,20 +475,16 @@ export default function App() {
                       </Button>
                     </div>
                   ) : (
-                    <div
-                      onScroll={handleTableScroll}
-                      onWheel={handleTableWheel}
-                      className="flex-1 min-h-0 overflow-y-auto overscroll-contain"
-                    >
-                      <PatternExceptionBoard
-                        products={filteredProducts}
-                        groupBy={groupBy}
-                        selectedIds={selectedIds}
-                        onToggleOne={toggleOne}
-                        onToggleMany={toggleMany}
-                        onSelectRange={selectRange}
-                      />
-                    </div>
+                    <PatternExceptionBoard
+                      products={filteredProducts}
+                      groupBy={groupBy}
+                      selectedIds={selectedIds}
+                      onToggleOne={toggleOne}
+                      onToggleMany={toggleMany}
+                      onSelectRange={selectRange}
+                      onBodyScroll={handleTableScroll}
+                      onBodyWheel={handleTableWheel}
+                    />
                   )}
                 </div>
               </div>

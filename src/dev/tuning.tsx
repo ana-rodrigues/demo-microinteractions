@@ -247,7 +247,7 @@ export function TuningProvider({ children }: { children: ReactNode }) {
   return (
     <TuningContext.Provider value={tuning}>
       {children}
-      {visible && <DialRoot position="top-right" />}
+      {visible && <DialRoot position="top-right" productionEnabled />}
       {menuOpen && (
         <SimulationMenu
           failApi={failApi}

@@ -143,10 +143,12 @@ export function TuningProvider({ children }: { children: ReactNode }) {
   const speed = v.animação.velocidade;
 
   // ---- Visibilidade: Option + . mostra / esconde o painel (⌘ colide com atalhos do Figma) ----
+  // ⌘ + . serve de alternativa, pois Option + . não funciona no protótipo publicado do Figma Make
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.code === "Period") {
+      if (e.shiftKey || e.ctrlKey || e.code !== "Period") return;
+      if ((e.altKey && !e.metaKey) || (e.metaKey && !e.altKey)) {
         e.preventDefault();
         setVisible((s) => !s);
       }
